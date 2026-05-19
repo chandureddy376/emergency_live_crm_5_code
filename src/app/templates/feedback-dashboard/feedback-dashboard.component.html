@@ -1,0 +1,1196 @@
+<body class="g-sidenav-show  bg-gray-200">
+  <!-- HEADER -->
+  <app-header></app-header>
+  <!-- HEADER -->
+
+  <main class="main-content position-relative border-radius-lg max-height-vh-100"
+    [ngStyle]="{'margin-left': isSidebarHovered ? '16rem' : '3.5rem'}">
+
+    <div class="container-fluid pb-2 pl-0" style="padding-inline: 1rem !important;padding-top: 2rem !important;">
+      <div class="row">
+        <div class="col-12 mb-2">
+
+          <div class=" btn-group btn-group-toggle d-flex justify-content-between align-items-center">
+
+            <div class="title">Feedback Dashboard</div>
+
+            <div class="d-inline-flex">
+              <!-- <span class="p-0">
+
+                <label class=" btn btn-sm btn-danger btn-simple ml-1 mb-0" (click)="datefilter('today')"
+                  data-toggle="tooltip" data-placement="bottom" [attr.title]="'Date Works as Visited on Filter'"
+                  [ngClass]="{'active':clicked1 === true}">
+                  <input class=" d-none d-sm-none" name="options" type="radio" (click)="$event.stopPropagation()" />
+                  <span class="d-sm-block d-md-block d-lg-block d-xl-block">
+                    Today
+                  </span>
+                  <span class=" d-block d-sm-none">
+                    <i class=" tim-icons icon-gift-2"> </i>
+                  </span>
+                </label>
+
+                <label class=" btn btn-sm btn-danger btn-simple ml-1 mb-0" (click)="datefilter('yesterday')"
+                  data-toggle="tooltip" data-placement="bottom" [attr.title]="'Date Works as Visited on Filter'"
+                  [ngClass]="{'active':clicked2 === true}">
+                  <input class=" d-none" name="options" type="radio" (click)="$event.stopPropagation()" />
+
+                  <span class="d-sm-block d-md-block d-lg-block d-xl-block">
+                    Yesterday
+                  </span>
+                  <span class=" d-block d-sm-none">
+                    <i class=" tim-icons icon-tap-02"> </i>
+                  </span>
+                </label>
+
+                <label class=" btn btn-sm btn-danger btn-simple mb-0" (click)="datefilter('last7')"
+                  data-toggle="tooltip" data-placement="bottom" [attr.title]="'Date Works as Visited on Filter'"
+                  [ngClass]="{'active':clicked3 === true}">
+                  <input checked="checked" class=" d-none d-sm-none" name="options" type="radio"
+                    (click)="$event.stopPropagation()" />
+
+                  <span class="d-sm-block d-md-block d-lg-block d-xl-block">
+                    Last 7 days
+                  </span>
+                  <span class=" d-block d-sm-none">
+                    <i class=" tim-icons icon-single-02"> </i>
+                  </span>
+                </label>
+
+                <label class=" btn btn-sm btn-danger btn-simple mx-1 mb-0" [ngClass]="{'active':clicked === true}"
+                  data-toggle="tooltip" data-placement="bottom" [attr.title]="'Date Works as Visited on Filter'">
+                  <div #visitedActionDates class="cursor-pointer d-none">
+                    <i class="fas fa-chevron-down" style="color: #0B7AB2;font-size: 14px;"></i>&nbsp;
+                  </div>
+                  <span id="visitedActionDates" class=" d-sm-block d-md-block d-lg-block d-xl-block">
+                    {{datecustomfetch}}
+                  </span>
+                  <span class=" d-block d-sm-none">
+                    <i class=" tim-icons icon-tap-02"> </i>
+                  </span>
+                </label>
+
+              </span> -->
+
+              <span class="reset_btn py-0 px-1">
+                <button type="button" class="btn btn-secondary buttonwithicon p-2 mb-0" (click)="refresh()">Reset <i
+                    class="fas fa-redo"></i></button>
+              </span>
+              <span class="reset_btn py-0 px-1">
+                <button type="button" class="btn btn-info p-2 mb-0" (click)="onclickReAssign()" data-toggle="modal"
+                  data-target="#assign_lead" *ngIf="roleid == '1' || roleid == '2'">Re-Assign <img class="pl-1"
+                    src="../../../assets/images/re-assign_icon.png"> </button>
+              </span>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="col-xl-12 col-md-12 col-sm-12 m-0 p-0">
+          <div class="row m-0 p-0">
+
+            <!-- <div class="col-xl-4 col-md-4 col-sm-12 mb-xl-0 mb-0">
+              <div class="card-header p-0"
+                [ngStyle]="{'border' :  selectedCategory == 'Scheduled Visits' || selectedCategory == 'Scheduled USV Visits' || selectedCategory == 'Scheduled RSV Visits' || selectedCategory == 'Scheduled FN Visits' ? '2px solid #02ABFF' : '2px solid white'}"
+                style="border-radius: 10px !important;background: linear-gradient(84.03deg, #FFFFFF 32.95%, #E5F6FE 104.6%);box-shadow: 0px 2px 3.1px 0px #959DA533;">
+                <div class="d-flex justify-content-between p-0">
+                  <div class="d-flex col-9 p-0 justify-content-between">
+                    <a class="cursor-pointer col-12 py-2 px-3" (click)="getCategoryLeads('Scheduled Visits')"
+                      [ngClass]="{'scheduled_active' : selectedCategory == 'Scheduled Visits'}">
+                      <p class="above_label_size mb-0">Today's Scheduled Visits</p>
+                      <h4 class="mb-0 above_count_size" style="color: #000000;">{{scheduledvisitscount}}</h4>
+                    </a>
+                  </div>
+                  <div class="col-3 py-2 px-3 text-center">
+                    <img class="setting_icon" src="../../../assets/images/settings_with_bg.png" alt="">
+                  </div>
+                </div>
+
+                <div class="p-0 col-xl-9 d-flex justify-content-between">
+
+                  <a class="cursor-pointer col-4 py-2 px-3" (click)="getCategoryLeads('Scheduled USV Visits')"
+                    [ngClass]="{'usv_active' : selectedCategory == 'Scheduled USV Visits'}">
+                    <p class="mb-0"><span class="count_bottom_label" style="color: #004E76;">
+                        <div class="above_label_size">USV</div>
+                        <div class="above_count_size">{{scheduledUSVvisitscount}}</div>
+                      </span></p>
+                  </a>
+
+                  <a class="cursor-pointer col-4 py-2 px-3" (click)="getCategoryLeads('Scheduled RSV Visits')"
+                    [ngClass]="{'rsv_active' : selectedCategory == 'Scheduled RSV Visits'}">
+                    <p class="mb-0"><span class="count_bottom_label" style="color: #004E76;">
+                        <div class="above_label_size">RSV</div>
+                        <div class="above_count_size">{{scheduledRSVvisitscount}}</div>
+                      </span></p>
+                  </a>
+
+                  <a class="cursor-pointer col-4 py-2 px-3" (click)="getCategoryLeads('Scheduled FN Visits')"
+                    [ngClass]="{'fn_active' : selectedCategory == 'Scheduled FN Visits'}">
+                    <p class="mb-0"><span class="count_bottom_label" style="color: #004E76;">
+                        <div class="above_label_size">FN</div>
+                        <div class="above_count_size">{{scheduledFNvisitscount}}</div>
+                      </span></p>
+                  </a>
+
+                </div>
+              </div>
+            </div>
+
+            <div class="col-xl-4 col-md-4 col-sm-12 mb-xl-0 mb-0">
+              <div class="card-header p-0"
+                [ngStyle]="{'border' : selectedCategory == 'Today Visited' || selectedCategory == 'USV_Tv' || selectedCategory == 'RSV_Tv' || selectedCategory == 'FN_Tv' ? '2px solid #38A03C' : '2px solid white'}"
+                style="border-radius: 10px !important;background: linear-gradient(84.03deg, #FFFFFF 32.95%, #D3FFC9 104.6%);box-shadow: 0px 2px 3.1px 0px #959DA533;">
+                <div class="d-flex justify-content-between p-0">
+                  <div class="d-flex col-9 p-0 justify-content-between">
+                    <a class="cursor-pointer col-12 py-2 px-3" (click)="getCategoryLeads('Today Visited')"
+                      [ngClass]="{'today_active' : selectedCategory == 'Today Visited'}">
+                      <p class="above_label_size mb-0">Today Visited</p>
+                      <h4 class="mb-0 above_count_size" style="color: #000000;">{{todaysVisitedcounts}}</h4>
+                    </a>
+                  </div>
+                  <div class="col-3 py-2 px-3 text-center">
+                    <img class="setting_icon" src="../../../assets/images/closed_with_bg.png" alt="">
+                  </div>
+                </div>
+
+                <div class="p-0 col-xl-10 d-flex justify-content-between">
+
+                  <a class="cursor-pointer col-4 py-2 px-3" (click)="getCategoryLeads('Today USV Visited')"
+                    [ngClass]="{'usv_tv_active' : selectedCategory == 'Today USV Visited'}">
+                    <p class="mb-0"><span class="count_bottom_label" style="color: #004703;">
+                        <div class="above_label_size">USV</div>
+                        <div class="above_count_size">{{todaysUSVVisitedcounts}}</div>
+                      </span></p>
+                  </a>
+
+                  <a class="cursor-pointer col-4 py-2 px-3" (click)="getCategoryLeads('Today RSV Visited')"
+                    [ngClass]="{'rsv_tv_active' : selectedCategory == 'Today RSV Visited'}">
+                    <p class="mb-0"><span class="count_bottom_label" style="color: #004703;">
+                        <div class="above_label_size">RSV</div>
+                        <div class="above_count_size">{{todaysRSVVisitedcounts}}</div>
+                      </span></p>
+                  </a>
+
+                  <a class="cursor-pointer col-4 py-2 px-3" (click)="getCategoryLeads('Today FN Visited')"
+                    [ngClass]="{'fn_tv_active' : selectedCategory == 'Today FN Visited'}">
+                    <p class="mb-0"><span class="count_bottom_label" style="color: #004703;">
+                        <div class="above_label_size">FN</div>
+                        <div class="above_count_size">{{todaysFNVisitedcounts}}</div>
+                      </span></p>
+                  </a>
+
+                </div>
+              </div>
+            </div>
+
+            <div class="col-xl-4 col-md-4 col-sm-12 mb-xl-0 mb-0">
+              <div class="card-header p-0"
+                [ngStyle]="{'border' : selectedCategory == 'Upcoming Visits' || selectedCategory == 'USV_Up' || selectedCategory == 'RSV_Up' || selectedCategory == 'FN_Up' ? '2px solid #E0772C' : '2px solid white'}"
+                style="border-radius: 10px !important;background: linear-gradient(85.45deg, #FFFFFF 33.56%, #FFB884 150.9%);box-shadow: 0px 2px 3.1px 0px #959DA533;">
+                <div class="d-flex justify-content-between p-0">
+                  <div class="d-flex col-9 p-0 justify-content-between">
+                    <a class="cursor-pointer col-12 py-2 px-3" (click)="getCategoryLeads('Upcoming Visits')"
+                      [ngClass]="{'upcoming_active' : selectedCategory == 'Upcoming Visits'}">
+                      <p class="above_label_size mb-0">Upcoming Visits</p>
+                      <h4 class="mb-0 above_count_size" style="color: #000000;">{{upcomingvisits}}</h4>
+                    </a>
+                  </div>
+                  <div class="col-3 py-2 px-3 text-center">
+                    <img class="setting_icon" src="../../../assets/images/buld_orange_icon.png" alt="">
+                  </div>
+                </div>
+
+                <div class="p-0 col-xl-9 d-flex justify-content-between">
+
+                  <a class="cursor-pointer col-4 py-2 px-3" (click)="getCategoryLeads('Upcoming USV Visits')"
+                    [ngClass]="{'usv_up_active' : selectedCategory == 'Upcoming USV Visits'}">
+                    <p class="mb-0"><span class="count_bottom_label" style="color: #004703;">
+                        <div class="above_label_size">USV</div>
+                        <div class="above_count_size">{{upcomingusvvisits}}</div>
+                      </span></p>
+                  </a>
+
+                  <a class="cursor-pointer col-4 py-2 px-3" (click)="getCategoryLeads('Upcoming RSV Visits')"
+                    [ngClass]="{'rsv_up_active' : selectedCategory == 'Upcoming RSV Visits'}">
+                    <p class="mb-0"><span class="count_bottom_label" style="color: #004703;">
+                        <div class="above_label_size">RSV</div>
+                        <div class="above_count_size">{{upcomingrsvvisits}}</div>
+                      </span></p>
+                  </a>
+
+                  <a class="cursor-pointer col-4 py-2 px-3" (click)="getCategoryLeads('Upcoming FN Visits')"
+                    [ngClass]="{'fn_up_active' : selectedCategory == 'Upcoming FN Visits'}">
+                    <p class="mb-0"><span class="count_bottom_label" style="color: #004703;">
+                        <div class="above_label_size">FN</div>
+                        <div class="above_count_size">{{upcomingFNvisits}}</div>
+                      </span></p>
+                  </a>
+
+                </div>
+              </div>
+            </div> -->
+
+            <div class="col-xl-2 col-sm-4 mb-xl-0 mb-4 pr-2">
+              <div class="card-header p-1 pt-1 cursor-pointer"
+                [ngStyle]="{'border': pendingleadsparam == 1 ? '2px solid #007EE2' : '2px solid white'}"
+                style="box-shadow: 0px 2px 3.1px 0px #959DA533;border-radius: 10px !important;background: linear-gradient(261.88deg, #008EFF -252.69%, #FFFFFF 52.51%);">
+                <div class="d-flex align-items-center">
+                  <div class="col-8 p-0 d-flex justify-content-between p-1" routerLink="/feedback-dashboard"
+                    [queryParams]="{pending: 1,from:fromdate,visits:leadstatusVisits,to:todate,execid:execid, execname:execname,receivedFrom:receivedFromDate,receivedTo:receivedToDate,source:source,type:type,assignedfrom:assignedFrom,assignedto:assignedTo, property:propertyid, propname:propertyname,fromtime:fromTime,totime:toTime,htype:'mandate'}">
+                    <a class="pt-1">
+                      <p class="above_label_size mb-0">Untouched</p>
+                      <h4 class="m-0 above_count_size">{{pendingleadcounts}}</h4>
+                    </a>
+                  </div>
+                  <div class="col-4 p-0">
+                    <img class="setting_icon" src="../../../assets/images/feed_untouched_icon.svg" alt="">
+                  </div>
+                </div>
+                <div style="padding-block: 0.8rem;"></div>
+              </div>
+            </div>
+
+            <div class="col-xl-2 col-sm-4 mb-xl-0 px-2 mb-4">
+              <div class="card-header p-1 pt-1 cursor-pointer"
+                [ngStyle]="{'border': ncleadsparam == 1 ? '2px solid #FF6985' : '2px solid white'}"
+                style="box-shadow: 0px 2px 3.1px 0px #959DA533;border-radius: 10px !important;background: linear-gradient(261.88deg, #FF9AB0 -252.69%, #FFFFFF 52.51%);">
+                <div class="d-flex align-items-center">
+                  <div class="col-8 p-0 d-flex justify-content-between p-1" routerLink="/feedback-dashboard"
+                    [queryParams]="{nc: 1,from:fromdate,visits:leadstatusVisits,to:todate,execid:execid, execname:execname,receivedFrom:receivedFromDate,receivedTo:receivedToDate,source:source,type:type,assignedfrom:assignedFrom,assignedto:assignedTo, property:propertyid, propname:propertyname,fromtime:fromTime,totime:toTime,htype:'mandate'}">
+                    <a class="pt-1">
+                      <p class="above_label_size mb-0">NC Feedback</p>
+                      <h4 class="m-0 above_count_size">{{ncCounts}}</h4>
+                    </a>
+                  </div>
+                  <div class="col-4 p-0">
+                    <img class="setting_icon" src="../../../assets/images/feed_nc_icon.svg" alt="">
+                  </div>
+                </div>
+                <div style="padding-block: 0.8rem;"></div>
+              </div>
+            </div>
+
+            <div class="col-xl-2 col-sm-4 mb-xl-0 px-2 mb-4">
+              <div class="card-header p-1 pt-1 cursor-pointer"
+                [ngStyle]="{'border': usvParam == 1 ? '2px solid #9E62FF' : '2px solid white'}"
+                style="box-shadow: 0px 2px 3.1px 0px #959DA533;border-radius: 10px !important;background: linear-gradient(254.46deg, #9558FF -140.92%, #FFFFFF 54.02%);">
+                <div class="d-flex align-items-center">
+                  <div class="d-flex justify-content-between p-1 col-8 p-0" routerLink="/feedback-dashboard"
+                    [queryParams]="{usv: 1,from:fromdate,visits:leadstatusVisits,to:todate,execid:execid, execname:execname, stage:'', stagestatus:stagestatusval,receivedFrom:receivedFromDate,receivedTo:receivedToDate,visitedfrom:visitedFrom,visitedto:visitedTo,source:source,type:type,assignedfrom:assignedFrom,assignedto:assignedTo, property:propertyid, propname:propertyname,fromtime:fromTime,totime:toTime,htype:'mandate'}">
+                    <a class="pt-1">
+                      <p class="above_label_size mb-0">USV Feedback</p>
+                      <h4 class="m-0 above_count_size">{{usvCounts}}</h4>
+                    </a>
+                  </div>
+                  <div class="col-4 p-0">
+                    <img class="setting_icon" src="../../../assets/images/feed_usv_icon.svg" alt="">
+                  </div>
+                </div>
+                <div style="padding-block: 0.8rem;"></div>
+              </div>
+            </div>
+
+            <div class="col-xl-2 col-sm-4 mb-xl-0 px-2 mb-4">
+              <div class="card-header p-1 pt-1 cursor-pointer"
+                [ngStyle]="{'border': rsvParam == 1 ? '2px solid #A97F00' : '2px solid white'}"
+                style="box-shadow: 0px 2px 3.1px 0px #959DA533;border-radius: 10px !important;background: linear-gradient(254.46deg, #C09001 -140.92%, #FFFFFF 54.02%);">
+                <div class="d-flex align-items-center">
+                  <div class="col-8 p-0 d-flex justify-content-between p-1" routerLink="/feedback-dashboard"
+                    [queryParams]="{rsv: 1,from:fromdate,visits:leadstatusVisits,to:todate,execid:execid, execname:execname, stage:'', stagestatus:stagestatusval,receivedFrom:receivedFromDate,receivedTo:receivedToDate,visitedfrom:visitedFrom,visitedto:visitedTo,source:source,type:type,assignedfrom:assignedFrom,assignedto:assignedTo, property:propertyid, propname:propertyname,fromtime:fromTime,totime:toTime,htype:'mandate'}">
+                    <a class="pt-1">
+                      <p class="above_label_size mb-0">RSV Feedback</p>
+                      <h4 class="m-0 above_count_size">{{rsvCounts}}</h4>
+                    </a>
+                  </div>
+                  <div class="col-4 p-0">
+                    <img class="setting_icon" src="../../../assets/images/feed_rsv_icon.svg" alt="">
+                  </div>
+                </div>
+                <div style="padding-block: 0.8rem;"></div>
+              </div>
+            </div>
+
+            <div class="col-xl-2 col-sm-4 mb-xl-0 px-2 mb-4">
+              <div class="card-header p-1 pt-1 cursor-pointer"
+                [ngStyle]="{'border': fnParam == 1 ? '2px solid #457F00' : '2px solid white'}"
+                style="box-shadow: 0px 2px 3.1px 0px #959DA533;border-radius: 10px !important;background: linear-gradient(254.46deg, #D3FFC9 -140.92%, #FFFFFF 54.02%);">
+                <div class="d-flex align-items-center">
+                  <div class="col-8 p-0 d-flex justify-content-between p-1" routerLink="/feedback-dashboard"
+                    [queryParams]="{fn: 1,from:fromdate,visits:leadstatusVisits,to:todate,execid:execid, execname:execname, stage:'', stagestatus:stagestatusval,receivedFrom:receivedFromDate,receivedTo:receivedToDate,visitedfrom:visitedFrom,visitedto:visitedTo,source:source,type:type,assignedfrom:assignedFrom,assignedto:assignedTo, property:propertyid, propname:propertyname,fromtime:fromTime,totime:toTime,htype:'mandate'}">
+                    <a class="pt-1">
+                      <p class="above_label_size mb-0">FN Feedback</p>
+                      <h4 class="m-0 above_count_size">{{fnCounts}}</h4>
+                    </a>
+                  </div>
+                  <div class="col-4 p-0">
+                    <img class="setting_icon" src="../../../assets/images/feed_fn_icon.svg" alt="">
+                  </div>
+                </div>
+                <div style="padding-block: 0.8rem;"></div>
+              </div>
+            </div>
+
+            <div class="col-xl-2 col-sm-4 mb-xl-0 pl-2 mb-4">
+              <div class="card-header p-1 pt-1 cursor-pointer"
+                [ngStyle]="{'border': junkvisitsParam == 1 ? '2px solid #B43B3B' : '2px solid white'}"
+                style="box-shadow: 0px 2px 3.1px 0px #959DA533;border-radius: 10px !important;background: linear-gradient(254.46deg, #971B47 -140.92%, #FFFFFF 54.02%);">
+                <div class="d-flex align-items-center">
+                  <div class="col-8 p-0 d-flex justify-content-between p-1" routerLink="/feedback-dashboard"
+                    [queryParams]="{junk: 1,from:fromdate,visits:leadstatusVisits,to:todate,execid:execid, execname:execname, stage:'', stagestatus:'',receivedFrom:receivedFromDate,receivedTo:receivedToDate,visitedfrom:visitedFrom,visitedto:visitedTo,source:source,type:type,assignedfrom:assignedFrom,assignedto:assignedTo, property:propertyid, propname:propertyname,fromtime:fromTime,totime:toTime,htype:'mandate'}">
+                    <a class="pt-1">
+                      <p class="above_label_size mb-0">Junk Feedback</p>
+                      <h4 class="m-0 above_count_size">{{junkvisitsCounts}}</h4>
+                    </a>
+                  </div>
+                  <div class="col-4 p-0">
+                    <img class="setting_icon" src="../../../assets/images/feed_junk_icon.svg" alt="">
+                  </div>
+                </div>
+                <div style="padding-block: 0.8rem;"></div>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+
+        <div class="col-xl-12 col-md-12 col-sm-12 py-2 d-flex align-items-center" [ngStyle]="{'justify-content' : (usvParam || rsvParam || fnParam) == 1 ? 'end' : 'space-between'}">
+          <div id="filtermaindiv" class="filterChips ml-2">
+            <span *ngIf="sourceFilter && source != ''">
+              <div class="p-2 chip">
+                {{source == 'GR - Microsite' ? 'GR - campaign' : source}}
+                <span class="closebtn" (click)="sourceClose()">&times;</span>
+              </div>
+            </span>
+            <span *ngIf="propertyfilterview && propertyid != ''">
+              <div class="p-2 chip">
+                {{propertyname}}
+                <span class="closebtn" (click)="propertyclose()">&times;</span>
+              </div>
+            </span>
+            <span *ngIf="executivefilterview && execid != ''">
+              <div class="p-2 chip">
+                {{execname}}
+                <span class="closebtn" (click)="executiveclose()">&times;</span>
+              </div>
+            </span>
+            <span *ngIf="stagefilterview">
+              <div class="p-2 chip">
+                <span>{{stagevalue}}</span>
+                <span *ngIf="stagestatusfilterview">{{stagestatusvaltext}}</span>
+                <span class="closebtn" (click)="stageclose()">&times;</span>
+              </div>
+            </span>
+            <span *ngIf="datefilterview == true && fromdate  != '' && todate != ''">
+              <div class="p-2 chip">
+                Next Action: {{fromdate | date:'dd-MMM-yyyy'}} {{ fromTime}} - {{todate | date:'dd-MMM-yyyy' }} {{
+                toTime}}
+                <span class="closebtn" (click)="dateclose()">&times;</span>
+              </div>
+            </span>
+            <span *ngIf="visitedDatefilterview && visitedFrom && visitedTo">
+              <div class="p-2 chip">
+                Visited On: {{visitedFrom | date:'dd-MMM-yyyy hh:mm a'}} - {{visitedTo | date:'dd-MMM-yyyy hh:mm a'}}
+                <span class="closebtn" (click)="visitedDateclose()">&times;</span>
+              </div>
+            </span>
+            <span *ngIf="assignedOnDatefilterview && assignedFrom && assignedTo">
+              <div class="p-2 chip">
+                Assigned On: {{assignedFrom | date:'dd-MMM-yyyy hh:mm a'}} - {{assignedTo | date:'dd-MMM-yyyy hh:mm a'}}
+                <span class="closebtn" (click)="assignedOnDateclose()">&times;</span>
+              </div>
+            </span>
+            <span *ngIf="csexecutivefilterview && (roleid == 1 || roleid == '2') && csexecname">
+              <div class="p-2 chip">
+                {{csexecname}}
+                <span class="closebtn" (click)="csexecutiveclose()">&times;</span>
+              </div>
+            </span>
+          </div>
+            <div class="button_stage_section  p-2 d-flex" *ngIf="(usvParam || rsvParam || fnParam) == 1">
+              <div class="planleadstage d-flex">
+                <a class="add_class fix_section active" [ngClass]="{'active' : stagestatusval == 1}"
+                  (click)="stagestatuschange('1')">FIXED</a>
+            
+                <a class="add_class done_section" [ngClass]="{'active' : stagestatusval == 3}"
+                  (click)="stagestatuschange('3')">DONE</a>
+            
+              </div>
+            </div>
+        </div>
+
+        <!-- table Code -->
+        <div class="col-xl-12 col-md-12 col-sm-12 p-0">
+          <div class="table-container">
+
+            <div class="CSassigned_table" #scrollContainer>
+              <div class="crm-sub-container padding-medium-full">
+                <div class="panel-1 crm-auto-scrollrm panel-content">
+                  <table class="content_table_main table table-bordered" infinite-scroll [fromRoot]="true"
+                    [scrollWindow]="false" [infiniteScrollDistance]="2" [infiniteScrollThrottle]="50"
+                    (scrolled)="loadMoreassignedleads()" [infiniteScrollContainer]="'.CSassigned_table'">
+                    <thead>
+                      <tr class="header">
+                        <!-- ----------------------------sl no---------------------------- -->
+                        <th style="width: 3%;">#</th>
+                        <!-- ----------------------------Lead received with recivedFrom and recivedTo date filter---------------------------- -->
+                        <!-- ----------------------------Name---------------------------- -->
+                        <th>Name </th>
+                        <!-- ----------------------------source with filter--------------------------- -->
+                        <th>
+                          <div class="d-flex gap-3">
+                            <span>Source</span>
+                            <div>
+                              <button class="btn btn-primary mb-0" type="button" id="bookingLeadDropdown_source"
+                                data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"
+                                style="padding: 0px 5px !important;">
+                                <i class="fas chevron-down" style="color: #0B7AB2 !important;font-size: 14px;"></i>
+                              </button>
+                              <div class="dropdown-menu propertyBasedFilter"
+                                aria-labelledby="bookingLeadDropdown_source"
+                                style="cursor:pointer; max-height: 250px;max-width: auto;overflow-y: auto;overflow-x: hidden;">
+                                <!-- Filter Search  input -->
+                                <div class="dropdown-search-container"><input type="text"
+                                    class="form-control sourcesearch" placeholder="Search..."
+                                    [(ngModel)]="searchTerm_source" (input)="filtersource()"
+                                    style="margin-bottom: 2px;"></div>
+                                <!-- Dropdown items with checkboxes -->
+                                <div class="source_list_checkbox">
+                                  <div *ngFor="let sourcelist of sourceList">
+                                    <label class="dropdown-item dropDownCursor mb-1">
+                                      <input type="checkbox" class="mr-2 loopcheckbox hidesourcecheckbox"
+                                        id="hidesourcecheckboxid" value="{{sourcelist?.source}}" name='sourceFilter'
+                                        (change)="onCheckboxChangesource()">
+                                      {{ sourcelist.source }}
+                                    </label>
+                                  </div>
+                                </div>
+
+                              </div>
+                            </div>
+                          </div>
+                        </th>
+                        <!-- ----------------------------property with filter---------------------------- -->
+                        <th>
+                          <div class="d-flex gap-3">
+                            <span>Property</span>
+                            <div>
+                              <button class="btn btn-primary mb-0" type="button" id="bookingLeadDropdown"
+                                data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"
+                                style="padding: 0px 5px !important;">
+                                <i class="fas fa-chevron-down" style="color: #0B7AB2;font-size: 14px;"></i>
+                              </button>
+                              <div class="dropdown-menu propertyBasedFilter" aria-labelledby="bookingLeadDropdown"
+                                style="cursor:pointer; max-height: 250px;max-width: 250px;overflow-y: auto;">
+                                <!-- Filter Search  input -->
+                                <div class="dropdown-search-container"><input type="text"
+                                    class="form-control propsearch" placeholder="Search..." [(ngModel)]="searchTerm"
+                                    (input)="filterProjects()" style="margin-bottom: 2px;"></div>
+                                <!-- Dropdown items with checkboxes -->
+                                <div *ngIf="mandateprojects?.length">
+                                  <div *ngFor="let project of mandateprojects">
+                                    <label class="dropdown-item dropDownCursor mb-1">
+                                      <span (click)="onCheckboxChange(project)"> {{ project.property_info_name }}</span>
+                                    </label>
+                                  </div>
+                                </div>
+                                <div *ngIf="!mandateprojects?.length" class="text-center" style="color: #666666;">
+                                  <h4>No Properties Found</h4>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </th>
+                        <!-- ----------------------------stage with filter---------------------------- -->
+                        <th
+                          *ngIf="ncleadsparam != 1 && (((usvParam || rsvParam || fnParam) == 1 && stagestatusval != 1) || pendingleadsparam == 1 || junkvisitsParam == 1)">
+                          <div class="d-flex justify-content-between align-items-center"
+                            *ngIf=" (usvParam || rsvParam || fnParam) == 1 ">
+                            <span>Stage</span>
+                          </div>
+
+                          <div class="d-flex gap-3 align-items-center"
+                            *ngIf="junkvisitsParam == 1 || pendingleadsparam == '1'">
+                            <span>Stage</span>
+                            <span class="leadstatusdrop d-flex">
+                              <div>
+                                <button class="btn btnprimary mb-0" type="button" id="bookingLeadDropdown"
+                                  data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"
+                                  style="padding: 0px 5px !important;">
+                                  <i class="fas fa-chevron-down" style="color: #0B7AB2;font-size: 14px;"></i>
+                                </button>
+                                <div class="dropdown-menu" aria-labelledby="bookingLeadDropdown"
+                                  style="cursor:pointer;">
+                                  <div class="dropdown-item dropDownCursor ">
+                                    <div class="d-flex justify-content-between" (click)="junkstatuschange('Fresh','')">
+                                      <span>Fresh</span>
+                                    </div>
+                                  </div>
+                                  <div class="dropdown-item dropDownCursor ">
+                                    <div class="d-flex justify-content-between" (click)="junkstatuschange('USV','')">
+                                      <span>USV</span><i class="fa fa-angle-right"
+                                        *ngIf="additionalParam != 'AllVisits' && additionalParam != 'ActiveVisits'"></i>
+                                    </div>
+                                    <div class="submenu"
+                                      *ngIf="additionalParam != 'AllVisits' && additionalParam != 'ActiveVisits'">
+                                      <a class="submenu-item" (click)="junkStageStatusChange('USV','1')">Fix</a>
+                                      <a class="submenu-item" (click)="junkStageStatusChange('USV','3')">Done</a>
+                                    </div>
+                                  </div>
+                                  <div class="dropdown-item dropDownCursor">
+                                    <div class="d-flex justify-content-between" (click)="junkstatuschange('RSV','')">
+                                      <span>RSV</span><i class="fa fa-angle-right"
+                                        *ngIf="additionalParam != 'AllVisits' && additionalParam != 'ActiveVisits'"></i>
+                                    </div>
+                                    <div class="submenu"
+                                      *ngIf="additionalParam != 'AllVisits' && additionalParam != 'ActiveVisits'">
+                                      <a class="submenu-item" (click)="junkStageStatusChange('RSV','1')">Fix</a>
+                                      <a class="submenu-item" (click)="junkStageStatusChange('RSV','3')">Done</a>
+                                    </div>
+                                  </div>
+                                  <div class="dropdown-item dropDownCursor">
+                                    <div class="d-flex justify-content-between"
+                                      (click)="junkstatuschange('Final Negotiation','')">
+                                      <span>FN</span><i class="fa fa-angle-right"
+                                        *ngIf="additionalParam != 'AllVisits' && additionalParam != 'ActiveVisits'"></i>
+                                    </div>
+                                    <div class="submenu"
+                                      *ngIf="additionalParam != 'AllVisits' && additionalParam != 'ActiveVisits'">
+                                      <a class="submenu-item"
+                                        (click)="junkStageStatusChange('Final Negotiation','1')">Fix</a>
+                                      <a class="submenu-item"
+                                        (click)="junkStageStatusChange('Final Negotiation','3')">Done</a>
+                                    </div>
+                                  </div>
+                                  <div class="dropdown-item dropDownCursor" *ngIf="pendingleadsparam">
+                                    <div class="d-flex justify-content-between" (click)="junkstatuschange('Junk','')">
+                                      <span>JUNK</span>
+                                    </div>
+                                  </div>
+                                </div>
+                              </div>
+                            </span>
+                          </div>
+                        </th>
+                        <!-- visited Rm column  -->
+                        <th *ngIf="roleid == '1' || roleid == '50013' || roleid == '50014' || roleid == '2'">
+                          <div class="d-flex gap-3">
+                            <span>Visited RM</span>
+                            <div>
+                              <button class="btn btn-primary mb-0" type="button" id="executiveDropdown"
+                                data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"
+                                style="padding: 0px 5px !important;">
+                                <i class="fas fa-chevron-down" style="color: #0B7AB2;font-size: 14px;"></i>
+                              </button>
+                              <div class="dropdown-menu executiveBasedFilter" aria-labelledby="executiveDropdown"
+                                style="cursor:pointer; max-height: 250px;max-width: 250px;overflow-y: auto;">
+                                <!-- Filter Search  input -->
+                                <div class="dropdown-search-container"><input type="text"
+                                    class="form-control executivesearch" placeholder="Search..."
+                                    [(ngModel)]="searchTerm_executive" (input)="filterExecutive()"
+                                    style="margin-bottom: 2px;"></div>
+                                <!-- Dropdown items with checkboxes -->
+                                <div *ngIf="mandateExecutivesFilter?.length">
+                                  <div *ngFor="let exec of mandateExecutivesFilter">
+                                    <label class="dropdown-item dropDownCursor mb-1">
+                                      <input type="checkbox" class="mr-2 loopcheckbox hideExecutivecheckbox"
+                                        id="hideExecutivecheckboxid" value="{{exec?.id}}" name='executiveFilter'
+                                        (change)="onCheckboxExecutiveChange()">
+                                      {{ exec.name }}
+                                    </label>
+                                  </div>
+                                </div>
+                                <div *ngIf="!mandateExecutivesFilter?.length" class="text-center"
+                                  style="color: #666666;">
+                                  <h4>No Executives Found</h4>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </th>
+                        <!-- ----------------------------Assigned to(RM)---------------------------- -->
+                        <th *ngIf="roleid == 1 || roleid == '2'">
+                          <div class="d-flex gap-3">
+                            <span>Assignees</span>
+                            <div>
+                              <button class="btn btn-primary mb-0" type="button" id="executiveDropdown"
+                                data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"
+                                style="padding: 0px 5px !important;">
+                                <i class="fas fa-chevron-down" style="color: #0B7AB2;font-size: 14px;"></i>
+                              </button>
+                              <div class="dropdown-menu propertyBasedFilter" aria-labelledby="executiveDropdown"
+                                style="cursor:pointer; max-height: 250px;max-width: 250px;overflow-y: auto;">
+                                <!-- Filter Search  input -->
+                                <div class="dropdown-search-container"><input type="text"
+                                    class="form-control executivesearch" placeholder="Search..."
+                                    [(ngModel)]="searchcsTerm_executive" (input)="filterCSExecutive()"
+                                    style="margin-bottom: 2px;"></div>
+                                <!-- Dropdown items with checkboxes -->
+                                <div *ngIf="csListExecutives?.length">
+                                  <div class="exec_list_checkbox">
+                                    <div *ngFor="let exec of csListExecutives">
+                                      <label class="dropdown-item dropDownCursor mb-1">
+                                        <input type="checkbox" class="mr-2 loopcheckbox hideExecutivecheckbox"
+                                          id="hideExecutivecheckboxid" value="{{exec?.id}}" name='executiveFilter'
+                                          (change)="onCheckboxCSExecutiveChange()">
+                                        {{ exec.name }}
+                                      </label>
+                                    </div>
+                                  </div>
+                                </div>
+                                <div *ngIf="!csListExecutives?.length" class="text-center" style="color: #666666;">
+                                  <h4>No Executives Found</h4>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </th>
+                        <!-- ----------------------------ASSIGNED ON for pending---------------------------- -->
+                        <th>
+                          <div class="d-flex justify-content-between align-items-center">
+                            <span>Assigned On</span>
+                            <span class="leadstatusdrop d-flex">
+                              <div id="assigedOnDates" class="cursor-pointer">
+                                <i class="fas fa-calendar" style="color: #0B7AB2;"></i>&nbsp;
+                              </div>
+                            </span>
+                          </div>
+                        </th>
+                        <!-- ----------------------------Next action for NC,USV,RSV,FN with from and to date filter---------------------------- -->
+                        <th
+                          *ngIf="pendingleadsparam != '1' && (visitedFrom == '' || visitedFrom == undefined) && (visitedTo == '' || visitedTo == undefined)">
+                          <div class="d-flex justify-content-between align-items-center">
+                            <span>Next Action </span>
+                            <span class="leadstatusdrop d-flex">
+                              <div>
+                                <div id="nextActionDates" class="cursor-pointer">
+                                  <i class="fas fa-calendar" style="color: #0B7AB2;"></i>&nbsp;
+                                </div>
+                              </div>
+                            </span>
+                          </div>
+                        </th>
+                        <!-- ----------------------------USV,RSV,FN with visitedfrom and visitedto date filter---------------------------- -->
+                        <th>
+                          <div class="d-flex justify-content-between align-items-center">
+                            <span>Visited On</span>
+                            <span class="leadstatusdrop d-flex">
+                              <div id="visitedOnDates" class="cursor-pointer">
+                                <i class="fas fa-calendar" style="color: #0B7AB2;"></i>&nbsp;
+                              </div>
+                            </span>
+                          </div>
+                        </th>
+                        <!-- ----------------------------Lastest remarks---------------------------- -->
+                        <th class="remarksection" style="width: 20%;">Latest Remarks</th>
+                      </tr>
+                    </thead>
+                    <tbody *ngIf="callerleads?.length" class="enquiry_table_body">
+                      <tr *ngFor="let leads of callerleads; let i = index">
+                        <!-- ----------------------------Sl.no---------------------------- -->
+                        <td style="text-align: center;">
+                          {{i+1}}</td>
+                        <!-- ----------------------------Sl.no---------------------------- -->
+
+                        <!-- ----------------------------Customer name and number---------------------------- -->
+                        <td>
+                          <a class="btn_style cursor-pointer" style="font-size: 14px;"
+                            (click)="detailsPageRedirection();">
+                            <div (click)="redirectTo(leads)">
+                              {{leads.CustomerName}}
+                              <span *ngIf="leads?.qualified_leads == '2'"><img
+                                  src="../../../../assets/images/qualified.svg" style="width: 20px;"></span>
+                              <span *ngIf="leads?.qualified_leads == '3'"><img
+                                  src="../../../../assets/images/not_qualified.svg" style="width: 20px;"></span>
+                            </div>
+                            <div class="d-flex" *ngIf="callOption == 0" style="gap: 0.25rem;"
+                              [ngStyle]="{'color': (todaysdateforcompare > leads?.nextactiondate && ( normalcallparam || usvParam || rsvParam || fnParam)) ? 'red' : '' , 'opacity' : (todaysdateforcompare > leads?.nextactiondate && (normalcallparam || usvParam || rsvParam || fnParam)) ? '' :''}">
+                              <span class="call_des" *ngIf="leads.number" (click)="triggerCall(leads)"
+                                data-toggle="tooltip" data-placement="right"
+                                [attr.title]="'Click to Call: ' +  (((roleid != 50001 && roleid != 50002) || (leads?.Leadphase != 'Fresh' || (leads?.Leadphase == 'Fresh' && leads.followupreason == 8))) ? leads?.number : 'xxxxxxxxxx')"><img
+                                  src="../../../../assets/images/call_btn.png"></span>
+                              <span class="call_des" *ngIf="leads.number" (click)="recordingList(leads)"
+                                data-toggle="tooltip" data-placement="right"
+                                title="Click to listen to the recordings"><img
+                                  src="../../../../assets/images/play_btn.png"> </span>
+                            </div>
+                            <div *ngIf="callOption == 1"
+                              [ngStyle]="{'color': (todaysdateforcompare > leads?.nextactiondate && ( normalcallparam || usvParam || rsvParam || fnParam)) ? 'red' : '' , 'opacity' : (todaysdateforcompare > leads?.nextactiondate && (normalcallparam || usvParam || rsvParam || fnParam)) ? '' :''}">
+                              {{leads?.number}}</div>
+                          </a>
+                        </td>
+                        <!-- ----------------------------Customer name and number---------------------------- -->
+                        <!-- ----------------------------Lead source---------------------------- -->
+                        <td>
+                          {{leads.source == 'GR - Microsite' ? 'GR - campaign' : leads.source}}</td>
+                        <!-- ----------------------------Lead source---------------------------- -->
+
+                        <!-- ----------------------------Lead properties---------------------------- -->
+                        <td>
+                          {{leads.propertyname}}</td>
+                        <!-- ----------------------------Lead properties---------------------------- -->
+
+                        <!-- ----------------------------Lead stage---------------------------- -->
+                        <td
+                          *ngIf="ncleadsparam != 1 && (((usvParam || rsvParam || fnParam) == 1 && stagestatusval != 1) || pendingleadsparam == 1 || junkvisitsParam == 1)">
+                          <span
+                            *ngIf="pendingleadsparam == '1' && leads.Leadphase != 'Final Negotiation' && stagevalue != 'USV' && stagevalue != 'RSV' && stagevalue != 'Final Negotiation' && stagevalue != 'Junk'">{{leads.Leadphase}}</span>
+                          <span *ngIf="pendingleadsparam == '1' && stagevalue == 'Junk'">{{'Junk'}}</span>
+
+                          <span
+                            *ngIf="leads.Leadphase != 'Final Negotiation' && leads.Leadphase != 'Junk' && stagestatusval != 3  && stagestatusval != '' && stagestatusval != undefined ">{{leads.Leadphase}}</span>
+                          <!-- ----------------------------lead stage which are in junk ,where are showing the laststage---------------------------- -->
+                          <span
+                            *ngIf="leads.Leadphase == 'Junk' && stagestatusval != '' && stagestatusval != undefined  && leads.laststage != 'Final Negotiation' && junkvisitsParam != 1 ">{{leads.laststage}}</span>
+                          <span
+                            *ngIf="leads.Leadphase == 'Junk' && (stagestatusval == 3 || stagestatusval == '' || stagestatusval == undefined)  && junkvisitsParam == 1 && leads.laststage != 'Final Negotiation'">{{leads.laststage}}</span>
+                          <!-- ----------------------------lead stage which are in junk ,where are showing the laststage---------------------------- -->
+
+                          <!-- ----------------------------Status which is in done is shown for USV stage---------------------------- -->
+                          <span
+                            *ngIf="(usvParam == '1' || (pendingleadsparam == 1 && stagevalue == 'USV')) && (stagestatusval == '3' || stagestatusval == '' || stagestatusval == undefined)">USV
+                            Done &nbsp;<div style="position: relative;left: 20px;"><i
+                                class="fa fa-long-arrow-alt-down"></i> </div><span
+                              *ngIf="leads.Leadphase != leads.laststage && leads.Leadphase != 'Final Negotiation'">{{leads.Leadphase}}</span>
+                            <span *ngIf="leads.Leadphase == leads.laststage">{{'Followup'}}</span></span>
+                          <!-- ----------------------------Status which is in done is shown for SV stage---------------------------- -->
+                          <!-- ----------------------------Status which is in done is shown for RSV stage---------------------------- -->
+                          <span
+                            *ngIf="(rsvParam == '1' || (pendingleadsparam == 1 && stagevalue == 'RSV'))&& (stagestatusval == '3' || stagestatusval == '' || stagestatusval == undefined)"><span
+                              *ngIf="stagestatusval == '3' || leads.stagestatus == '3'">RSV Done &nbsp;<div
+                                style="position: relative;left: 20px;"><i class="fa fa-long-arrow-alt-down"></i>
+                              </div></span><span
+                              *ngIf="leads.Leadphase != leads.laststage && leads.Leadphase != 'Final Negotiation'">{{leads.Leadphase}}</span>
+                            <span
+                              *ngIf="leads.Leadphase == leads.laststage && (leads.stagestatus == '3' || stagestatusval == '3')">{{'Followup'}}</span></span>
+                          <!-- ----------------------------Status which is in done is shown for FN stage---------------------------- -->
+                          <span
+                            *ngIf="(fnParam == '1' || (pendingleadsparam == 1 && stagevalue == 'FN') )&& (stagestatusval == '3' || stagestatusval == '' || stagestatusval == undefined)"><span
+                              *ngIf="stagestatusval == '3' || leads.stagestatus == '3'">FN Done &nbsp;<div
+                                style="position: relative;left: 20px;"><i class="fa fa-long-arrow-alt-down"></i>
+                              </div></span><span
+                              *ngIf="leads.Leadphase != leads.laststage && leads.Leadphase != 'Final Negotiation'">{{leads.Leadphase}}</span>
+                            <span
+                              *ngIf="leads.Leadphase == leads.laststage && (leads.stagestatus == '3' || stagestatusval == '3')">{{'Followup'}}</span></span>
+
+                          <!-- ----------------------------lead stage which are in Final Negotiation is shown as FN---------------------------- -->
+
+                          <span
+                            *ngIf="leads.Leadphase == leads.laststage && (usvParam == '1' || rsvParam == '1' || fnParam == '1') &&  (stagestatusval == '' || stagestatusval == undefined) && leads.stagestatus != '3'">{{leads.Leadphase}}</span>
+
+                          <!-- <span *ngIf="leads.Leadphase == 'Final Negotiation' && leads.Leadphase != leads.laststage">{{"FN"}}</span> -->
+                          <span
+                            *ngIf="leads.Leadphase == 'Final Negotiation' && junkvisitsParam != 1 && leads.Leadphase != leads.laststage && (stagestatusval == '3' || stagestatusval == '' || stagestatusval == undefined)">{{"FN"}}</span>
+                          <span
+                            *ngIf="leads.Leadphase == 'Final Negotiation' && junkvisitsParam != 1 && stagestatusval != '3' && stagestatusval != '' && stagestatusval != undefined && fnParam == 1 ">{{"FN"}}</span>
+                          <span *ngIf="leads.laststage == 'Final Negotiation' && (junkvisitsParam == 1)">{{"FN"}}</span>
+                          <span
+                            *ngIf="leads.laststage == 'Final Negotiation' && (leads.Leadphase == 'Final Negotiation' && leads.Leadphase != leads.laststage) && junkvisitsParam != 1 && leads.Leadphase != 'Junk'">{{"FN"}}</span>
+                          <span
+                            *ngIf="leads.laststage == 'Final Negotiation' && leads.Leadphase == 'Final Negotiation' && leads.Leadphase == leads.laststage && pendingleadsparam == 1 && leads.stagestatus == '3'">{{"FN"}}</span>
+                          <!-- ----------------------------lead stage which are in Final Negotiation is shown as FN---------------------------- -->
+
+                          <!-- ----------------------------To show leadstatus for sv,NC,RSV,FN with lead status not equal to done---------------------------- -->
+                          <span
+                            *ngIf="(leads.stagestatus == '1' || leads.stagestatus == '2') && usvParam != 1 &&  stagestatusval != 3 && stagestatusval != '' && stagestatusval != undefined && leads.Leadphase != 'Fresh'">{{'Fix'}}</span>
+                          <span
+                            *ngIf="leads.stagestatus == '3' && usvParam != 1 &&  stagestatusval != 3 && stagestatusval != '' && stagestatusval != undefined && leads.Leadphase != 'Fresh'">{{'Done'}}</span>
+                          <!-- ----------------------------To show leadstatus for sv,NC,RSV,FN with lead status not equal to done---------------------------- -->
+
+                          <!-- ----------------------------To show leadstatus for sv,NC,RSV,FN with lead status equal to done  and showing followup if leadphase and laststage is equal---------------------------- -->
+                          <span
+                            *ngIf="(rsvParam || fnParam) == 1 && (stagestatusval == 3 || stagestatusval == '' || stagestatusval == undefined) && leads.Leadphase != leads.laststage && (leads.stagestatus == '1' || leads.stagestatus == '2') && leads.Leadphase != 'Junk'">{{'Fix'}}</span>
+                          <span
+                            *ngIf="(rsvParam || fnParam) == 1 && (stagestatusval == 3 || stagestatusval == '' || stagestatusval == undefined) && leads.Leadphase != leads.laststage && leads.stagestatus == '3' && leads.Leadphase != 'Junk' ">{{'Done'}}</span>
+                          <!-- ----------------------------To show leadstatus for sv,NC,RSV,FN with lead status equal to done  and showing followup if leadphase and laststage is equal---------------------------- -->
+
+                          <!-- ----------------------------To show leadstatus for usv done status and showing followup if leadphase and laststage is equal---------------------------- -->
+                          <span
+                            *ngIf="usvParam == 1 &&  leads.Leadphase != leads.laststage && (leads.stagestatus == '1' || leads.stagestatus == '2') && leads.Leadphase != 'Deal Closing Requested' && leads.Leadphase != 'Deal Closed' && leads.Leadphase != 'Junk'">{{'Fix'}}</span>
+                          <span
+                            *ngIf="usvParam == 1 &&  leads.Leadphase != leads.laststage && leads.stagestatus == '3' && leads.Leadphase != 'Deal Closing Requested' && leads.Leadphase != 'Deal Closed' && leads.Leadphase != 'Junk'">{{'Done'}}</span>
+                          <!-- ----------------------------To show leadstatus for usv done status and showing followup if leadphase and laststage is equal---------------------------- -->
+
+                          <!-- ----------------------------To show leadstatus for junk lead status equal to done---------------------------- -->
+                          <span
+                            *ngIf="(junkvisitsParam == 1 || (pendingleadsparam == 1 && leads.Leadphase != 'Junk' && leads.Leadphase != 'Fresh')) && (stagestatusval == 3 || stagestatusval == '' || stagestatusval == undefined) && leads.laststage != 'Junk' && (leads.stagestatus == '1' || leads.stagestatus == '2')">{{'Fix'}}</span>
+                          <span
+                            *ngIf="(junkvisitsParam == 1 || (pendingleadsparam == 1 && leads.Leadphase != 'Junk')) && (stagestatusval == 3 || stagestatusval == '' || stagestatusval == undefined ) && leads.laststage != 'Junk' && leads.stagestatus == '3' && (stagevalue == '' || leads.Leadphase != leads.laststage) && leads.Leadphase != 'Fresh'">{{'Done'}}</span>
+                          <!-- ----------------------------To show leadstatus for junk lead status equal to done---------------------------- -->
+
+                          <span
+                            *ngIf="(leads.stagestatus == '1' || leads.stagestatus == '2') && usvParam != 1 && pendingleadsparam != 1 && junkvisitsParam != 1 && leads.Leadphase == leads.laststage &&  (stagestatusval == '' || stagestatusval == undefined)">{{'Fix'}}</span>
+                          <!-- ----------------------------To show leadstatus for sv,NC,RSV,FN with lead status not equal to done---------------------------- -->
+
+                        </td>
+                        <!-- ----------------------------Lead stage---------------------------- -->
+                        <!-- ---------------------------- Visited Executive-Name---------------------------- -->
+                        <td *ngIf="roleid == '1' || roleid== '50013' || roleid == '50014' || roleid == '2'">
+                          {{leads.Visitedexecutive}}</td>
+                        <!-- ----------------------------Visited-Executive-Name---------------------------- -->
+
+                        <!-- ----------------------------Assigned-Executive-Name---------------------------- -->
+                        <td *ngIf="roleid == 1 || roleid == '2'">{{leads.feedbackassignee}}</td>
+                        <!-- ----------------------------Assigned-Executive-Name---------------------------- -->
+
+                        <!-- ----------------------------Assigned-DATE---------------------------- -->
+                        <td>
+                          {{leads.fd_assigned_date |
+                          date: 'dd-MMM-yyyy'}}
+                          <div>{{leads.fd_assigned_date | date: 'hh:mm a'}}</div>
+                        </td>
+                        <!-- ----------------------------Assigned-DATE---------------------------- -->
+
+                        <!------------------------------Next Action Date for NC,USV,SV,RSV,FN------------------------------>
+                        <td
+                          *ngIf="pendingleadsparam != '1' && (visitedFrom == '' || visitedFrom == undefined) && (visitedTo == '' || visitedTo == undefined)">
+                          <span
+                            *ngIf="(leads.nextactiondate != '' && leads.nextactiondate != undefined && leads.nextactiondate != null) && (leads.nextactiontime!= '' && leads.nextactiontime!= undefined && leads.nextactiontime != null)">
+                            {{leads.nextactiondate | date: 'dd-MMM-yyyy' }}
+                            <div>{{leads.nextactiontime}}</div>
+                          </span>
+                          <span
+                            *ngIf="(leads.nextactiondate == '' || leads.nextactiondate == undefined || leads.nextactiondate == null) || (leads.nextactiontime == '' || leads.nextactiontime == undefined || leads.nextactiontime == null)">
+                            <div style="font-weight: 600;" class="text-center">Moved To</div>
+                            <div style="font-weight: 600;" class="text-center">Junk</div>
+                          </span>
+                        </td>
+                        <!------------------------------Next Action Date for NC,USV,RSV,FN------------------------------>
+
+                        <!------------------------------Visited Date for NC,USV,RSV,FN------------------------------>
+                        <td>
+                          {{leads.visiteddate | date: 'dd-MMM-yyyy'}}
+                          <div>{{leads.visitedtime}}</div>
+                        </td>
+                        <!------------------------------Visited Date for NC,USV,RSV,FN------------------------------>
+
+                        <!------------------------------Latest Remarks Fetch Section------------------------------>
+                        <td class="remarksection">
+                          <div style="overflow: hidden;white-space: normal;">
+                            <div style="word-wrap: break-word;"
+                              *ngIf="leads.Leadphase2 != 'USV' && leads.Leadphase2 != 'RSV' && leads.visitremarks && leads.visitremarks != 'got this lead from Admin' && leads.visitremarks != 'got this new lead Admin'">
+                              {{leads.visitremarks}}</div>
+                            <div style="word-wrap: break-word;" *ngIf="leads.Leadphase2 == 'USV'">
+                              {{leads.usvvisitremarks}}
+                            </div>
+                            <div style="word-wrap: break-word;" *ngIf="leads.Leadphase2 == 'RSV'">
+                              {{leads.rsvvisitremarks}}
+                            </div>
+                            <hr class="m-0"
+                              *ngIf="(leads.visitremarks && leads.visitremarks != 'got this lead from Admin' && leads.visitremarks != 'got this new lead Admin') && leads.manualremarks">
+                            {{leads.manualremarks}}
+                          </div>
+
+                          <div style="font-size: 18px;font-style: italic;font-weight: 900;text-align: center;"
+                            *ngIf="(leads.usvvisitremarks == null && leads.Leadphase2 == 'USV') || (leads.Leadphase2 == 'RSV' && leads.Leadphase2 == 'RSV') || (leads.manualremarks == null && (leads.visitremarks == null || leads.visitremarks == 'got this lead from Admin' || leads.visitremarks == 'got this new lead Admin'))">
+                            No Remarks </div>
+                        </td>
+                        <!------------------------------Latest Remarks Fetch Section------------------------------>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <div *ngIf=filterLoader class="main-lds-ring-div">
+    <img src="../../../assets/images/infinity_loader.gif">
+  </div>
+</body>
+
+
+<!-- ---------------------------- reassign table---------------------------- -->
+<div class="modal fade" id="assign_lead" tabindex="-1" role="dialog" aria-labelledby="defModalHead" aria-hidden="true">
+  <div class="modal-dialog assignlead_modal">
+    <div class="modal-content enquiry_modal_body" id="assign_leads">
+      <div class="modal-header">
+        <h4 class="col-10 m-0">Total Re-Assign Leads : {{reassignleadsCount}}</h4>
+        <div class="d-flex" style="gap: 0.2rem">
+          <label>Random Assign</label>
+          <div class="custom-control custom-switch">
+            <input type="checkbox" class="custom-control-input" id="customSwitch5" (change)="checkRandom($event)"
+              [disabled]="selectedEXECUTIVES?.length <= 1">
+            <label class="custom-control-label" for="customSwitch5"></label>
+          </div>
+        </div>
+        <button type="button" class="close" id="closereassignmodal" data-dismiss="modal"><span
+            aria-hidden="true">&times;</span><span class="sr-only">Close</span></button>
+      </div>
+      <div class="modal-body">
+        <div class="new_enquiry_form col-xs-12">
+          <form class="form-inline" name="form" novalidate>
+
+            <div class="form-group col-3 input_cmn_div pr-0">
+              <label class="font-bold">Select Property</label>
+              <select id="property_dropdown" class="form-control ui dropdown dashboard_dropdown mr-3"
+                (change)="reassignPropChange($event)">
+                <option value="" selected>Select Project</option>
+                <option *ngFor="let projects of mandateprojects" value="{{projects.property_idfk}}"
+                  [selected]="projects.property_idfk == selectedMandateProp">
+                  {{projects.property_info_name}}</option>
+              </select>
+            </div>
+
+            <div class="form-group col-3 input_cmn_div p-0">
+              <label class="font-bold">Assign To</label>
+              <p-multiSelect id="mandateExec_dropdown" [options]="csListExecutives" [(ngModel)]="selectedEXECUTIVES"
+                [filter]="true" optionLabel="name" #customersupport="ngModel" name="customersupport"
+                defaultLabel="Select Executives" (onChange)="reAssignexecutiveSelect($event)"></p-multiSelect>
+            </div>
+
+            <div class="form-group col-3 input_cmn_div pl-0">
+              <label class="font-bold">Leads Count</label>
+              <select id="leadcount_dropdown" class="form-control ui fluid dropdown" (change)="selectcounts($event)">
+                <option style="display:none" value="" selected>Select Lead Count</option>
+                <option value="Manual">Manual Select</option>
+                <option value="5">5</option>
+                <option value="10">10</option>
+                <option value="20">20</option>
+                <option value="30">30</option>
+                <option value="40">40</option>
+                <option value="50">50</option>
+                <option value="60">60</option>
+                <option value="70">70</option>
+                <option value="80">80</option>
+                <option value="90">90</option>
+                <option value="100">100</option>
+                <option value="150">150</option>
+                <option value="200">200</option>
+                <option value="250">250</option>
+                <option value="300">300</option>
+                <option value="350">350</option>
+                <option value="400">400</option>
+                <option value="450">450</option>
+                <option value="500">500</option>
+              </select>
+            </div>
+
+            <div class="form-group col-2 input_cmn_div pt-3">
+              <button type="button" class="btn btn-warning" (click)="getAssignedLeadsList()">Assign Now</button>
+            </div>
+
+            <!-- list of reassign selected leads table  -->
+            <div class="assign_table1 pt-3">
+              <table id="start2" class="content_table_main table table-striped table-bordered" infinite-scroll
+                [fromRoot]="true" [scrollWindow]="false" [infiniteScrollDistance]="2" [infiniteScrollThrottle]="50"
+                [infiniteScrollContainer]="'.assign_table1'">
+                <tbody class="enquiry_table_body">
+                  <tr *ngFor="let assign of callerleads; let i = index">
+                    <td>
+                      <div>
+                        <input type="checkbox" class="mr-4 loopcheckbox hidecheckbox" id="hidecheckboxid"
+                          value="{{assign}}" name='programming' (change)="getselectedleads()"
+                          [attr.data-assign]="assign | json" style="display: none;">
+                        <label>{{i+1}}</label>
+                      </div>
+                    </td>
+                    <td>
+                      <span
+                        *ngIf="(assign.leadDate | date: 'dd-MMM-yyyy') !== (assign?.latestDateTime | date: 'dd-MMM-yyyy')">
+                        {{assign?.latestDateTime | date: 'dd-MMM-yyyy'}},
+                        {{ assign?.latestDateTime | date: 'hh:mm a'}}
+                      </span>
+                      <hr class="m-0"
+                        *ngIf="(assign.leadDate | date: 'dd-MMM-yyyy') !== (assign?.latestDateTime | date: 'dd-MMM-yyyy')">
+                      <span style="font-size: 12px; font-weight: 300;display: block;" class="mt-1"
+                        *ngIf="(assign.leadDate | date: 'dd-MMM-yyyy') !== (assign?.latestDateTime | date: 'dd-MMM-yyyy')">First
+                        Received</span>
+                      <span style="font-size: 12px;font-weight: 300"
+                        *ngIf="(assign.leadDate | date: 'dd-MMM-yyyy') !== (assign?.latestDateTime | date: 'dd-MMM-yyyy')">{{assign.leadDate
+                        | date: 'dd-MMM-yyyy'}}, {{ assign.leadTime}} </span>
+                      <span
+                        *ngIf="((assign.leadDate | date: 'dd-MMM-yyyy') == (assign?.latestDateTime | date: 'dd-MMM-yyyy')) || assign?.latestDateTime == null">{{assign.leadDate
+                        | date: 'dd-MMM-yyyy'}}, {{ assign.leadTime}} </span>
+                    </td>
+                    <td style="width: 300px;">
+                      <div class="">{{assign.CustomerName}}
+                      </div>
+                    </td>
+                    <td>{{assign.number}}</td>
+                    <td>{{assign.source}}</td>
+                    <td>{{assign.propertyname}}</td>
+                    <td>{{assign.Executivename}}</td>
+                    <td>{{assign.fd_assigned_date | date: 'dd-MMM-yyyy'}}</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- ---------------------------- reassign table---------------------------- -->
+
+<!-- ----------------------------After reassign Info table---------------------------- -->
+<button type="button" data-toggle="modal" data-target="#reassigned_leads_modal" id="reassign_leads_detail"
+  style="display: none;">Show
+  Details</button>
+<div class="modal fade" id="reassigned_leads_modal" tabindex="-1" role="dialog" aria-labelledby="defModalHead"
+  aria-hidden="true">
+   <div class="modal-dialog history_modal ">
+    <div class="modal-content history_modal_body" id="history_leads">
+      <div class="modal-header d-flex justify-content-between px-3 py-2 align-items-center"
+        style="background: linear-gradient(180deg, #FFFFFF 0%, #F3F3F3 100%);border-bottom: 1px solid #D8D8D8">
+        <h4 class="m-0 col-11 p-0 text-center"
+          style="color: #30383C;font-size: 24px !important;font-weight: 500 !important;">Re-Assigned Leads Details</h4>
+        <button type="button" class="close style_close_btn" data-dismiss="modal" (click)="closeDetailModal()">
+          <i class="fas fa-times" style="font-size: 14px;font-weight: 600;margin: 0;"></i>
+        </button>
+      </div>
+      <div class="modal-body p-0" style="overflow: scroll;height: 400px;">
+        <div class="col-12 py-3">
+          <div class="col-12 py-3" *ngFor="let reassign of reassignedResponseInfo; let i = index">
+            <div class="">
+              <span class="executive_style">{{reassign.execname}}</span>
+            </div>
+            <div class="col-12 row p-0 m-0">
+              <div class="col-6 p-0 text-center assigned_col">Assigned - {{reassign.fresh}}</div>
+              <div class="col-6 p-0 text-center not_assigned_col">Re- Assigned - {{reassign.reassigned}}</div>
+              <!-- <div class="col-3 p-0 text-center untouched_col">Not Assigned - {{reassign.exsiting}}</div> -->
+            </div>
+            <!-- <div class="col-12 row p-0 m-0">
+              <div class="col-3 p-0">
+                <div class="assigned_inner_row">Total
+                  <span>{{reassign.fresh + reassign.reassignedLeads + reassign.reassignedVisits}}</span>
+                </div>
+                <div class="assigned_inner_row">Leads
+                  <span>{{reassign.fresh + reassign.reassignedLeads}}</span>
+                </div>
+                <div class="assigned_inner_row">Overdued Visits
+                  <span>{{reassign.reassignedVisits}}</span>
+                </div>
+              </div>
+              <div class="col-6 p-0">
+                <div class="col-12 p-0 d-flex">
+                  <div class="col-6 p-0">
+                    <div class="not_assigned_inner_row">Already in Fresh
+                      <span>{{reassign.alreadyinfresh}}</span>
+                    </div>
+                    <div class="not_assigned_inner_row">Already in Active
+                      <span>{{reassign.alreadyinactive}}</span>
+                    </div>
+                    <div class="not_assigned_inner_row">Overload Limit
+                      <span>{{reassign.leads_skipped_executive_capacity}}</span>
+                    </div>
+                  </div>
+                  <div class="col-6 p-0">
+                    <div class="not_assigned_inner_row" style="height: 51px !important;">GR Swara Leads
+                      <span>{{reassign.gr_swara_leads_skipped}}</span>
+                    </div>
+                    <div class="not_assigned_inner_row" style="height: 51px !important;">Active Visits
+                      <span>{{reassign.reassignedVisitExist}}</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div> -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- ----------------------------After reassign Info table---------------------------- -->
+
+<!-- Pop up modal for  call recordings  -->
+<button type="button" data-toggle="modal" data-target="#recordings_modal" id="call_record_modal_detail"
+  style="display: none;">Show Details</button>
+<div class="modal fade" id="recordings_modal" tabindex="-1" role="dialog" data-backdrop="static"
+  aria-labelledby="defModalHead" style="top: 45px !important;overflow: hidden;" aria-hidden="true">
+  <div class="modal-dialog call_lead_modal modal-lg">
+    <div class="modal-content enquiry_modal_body" id="call_leads">
+      <div class="call_recordings modal-header position-relative">
+        <h4 class="col-10 m-0 text-center d-flex justify-content-center align-items-center"
+          style="gap:0.5rem;font-size: 20px !important;font-weight: 500;color: white;">
+          Call Recordings
+        </h4>
+        <button type="button" class="close" data-dismiss="modal"
+          style="font-size: 25px !important;font-weight: 500;color: #ffffff !important; position: absolute;right: 10px;"><span
+            aria-hidden="true">&times;</span><span class="sr-only">Close</span></button>
+      </div>
+
+      <div class="modal-body">
+        <div class="col-12 d-flex">
+          <div class="col-4 pl-0">
+            <span class="font_12">Lead Name</span>
+            <div class="font_18">{{calledLead?.CustomerName}}</div>
+          </div>
+
+          <div class="col-4">
+            <span class="font_12">Number</span>
+            <div class="font_18">{{calledLead?.number}}</div>
+          </div>
+
+          <div class="col-4">
+            <span class="font_12">Last Updated</span>
+            <div class="font_18">{{calledLead?.lastupdated | date: 'dd-MMM-yyyy'}}</div>
+          </div>
+
+        </div>
+
+        <div class="col-12 py-0 py-3">
+          <hr>
+        </div>
+
+        <div class="col-12 pr-0">
+          <span style="font-size: 18px;color: #8C8C8C;"
+            *ngIf="roleid == 1 || roleid == 2 || role_type == 1">Assignees</span>
+
+          <div class="execnav-scrollable">
+            <ul class="execnav execnav-tabs col-12 pt-3" *ngIf="roleid == 1 || roleid == 2 || role_type == 1">
+              <li class="exec-item" *ngFor=" let exec of onRecordExecList;let i = index;">
+                <a class="exec-link" [class.active]="exec.Exec_IDFK == selectedRecordExec"
+                  (click)="getexecutiveId(exec)">{{exec.exec_name}}&nbsp;
+                </a>
+              </li>
+            </ul>
+            <div class="recordings_list_table" style="height: 300px !important;overflow: scroll;">
+              <table class="recordings_content_table_main table table-striped">
+                <thead>
+                  <tr class="header">
+                    <!-- ----------------------------sl no---------------------------- -->
+                    <th>Call Type</th>
+                    <th>Duration</th>
+                    <th>Start Time</th>
+                    <th>End Time</th>
+                    <th>Recordings</th>
+                  </tr>
+                </thead>
+                <tbody *ngIf="audioList?.length">
+                  <tr *ngFor="let leads of audioList; let i = index">
+                    <td>{{leads.direction}}</td>
+                    <td>{{leads.answeredtime}}</td>
+                    <td>{{leads.starttime}}</td>
+                    <td>{{leads.endtime}}</td>
+                    <td>
+                      <div style="flex-direction: column;">
+                        <audio class="media-item" [src]="leads.filename" controls (play)="onAudioPlay($event)">
+                          Your browser does not support the audio element.
+                        </audio>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+              <div class="text-center lead_norecord" *ngIf="! audioList?.length">
+                No Recordings Found.....
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+</div>
+<!-- Pop up modal for call recordings  -->

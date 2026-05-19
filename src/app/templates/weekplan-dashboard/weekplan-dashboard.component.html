@@ -1,0 +1,616 @@
+<body class="g-sidenav-show  bg-gray-200">
+  <!-- HEADER -->
+  <app-header></app-header>
+  <!-- HEADER -->
+
+  <main class="main-content position-relative border-radius-lg max-height-vh-100"
+    [ngStyle]="{'margin-left': isSidebarHovered ? '16rem' : '3.5rem'}">
+
+    <div class="container-fluid pb-2 pl-0" style="padding-inline: 1rem !important;padding-top: 1.8rem !important;">
+      <div class="row">
+        <div class="col-12 mb-2 d-flex justify-content-between">
+
+          <div class="btn-group btn-group-toggle  float-left align-items-baseline">
+            <div class="mr-3">
+              <div class="project_select_drop">
+                <select id="project_dropdown" class="form-control ui dropdown dashboard_dropdown mr-3"
+                  (change)="propchange($event)">
+                  <option value="">Select Project</option>
+                  <option *ngFor="let projects of mandateprojects" value="{{projects.property_idfk}}"
+                    [selected]="projects.property_idfk === propertyid">{{projects.property_info_name}}</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="mr-3">
+              <select id="role_dropdown" class="form-control ui dropdown dashboard_dropdown mr-3"
+                (change)="rolechange($event)">
+                <option value="">Select Team</option>
+                <option value="all">All</option>
+                <option value="50002" [selected]="'50002' === roleTeam">RM Executives</option>
+                <option value="50014" [selected]="'50014' === roleTeam">CS Executives</option>
+              </select>
+            </div>
+
+            <div class="mr-3">
+              <select id="rm_dropdown" class="form-control ui dropdown dashboard_dropdown" (change)="rmchange($event)">
+                <option value="">Select Executive</option>
+                <option *ngFor="let executives of mandateexecutives" value="{{executives.id}}"
+                  [selected]="executives.id === execid">{{executives.name}}</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="d-inline-flex justify-content-end">
+            <span class="p-0">
+
+              <label class=" btn btn-sm btn-danger btn-simple ml-1 mb-0" routerLink="/weekplan-dashboard"
+                [queryParams]="{todayvisited: 1,from:fromdate, to:todate,dashtype:'dashboard',propname:propertyname,property:propertyid,execid:execid,execname:execname,source:source}"
+                [ngClass]="{'active':clicked1===true}">
+                <input class=" d-none d-sm-none" name="options" type="radio" (click)="$event.stopPropagation()" />
+                <span class="d-sm-block d-md-block d-lg-block d-xl-block">
+                  Today
+                </span>
+                <span class=" d-block d-sm-none">
+                  <i class=" tim-icons icon-gift-2"> </i>
+                </span>
+              </label>
+
+              <label class=" btn btn-sm btn-danger btn-simple ml-1 mb-0" routerLink="/weekplan-dashboard"
+                [queryParams]="{yesterdayvisited: 1,from:fromdate, to:todate,dashtype:'dashboard',propname:propertyname,property:propertyid,execid:execid,execname:execname,source:source}"
+                [ngClass]="{'active':clicked2===true}">
+                <input class=" d-none" name="options" type="radio" (click)="$event.stopPropagation()" />
+
+                <span class="d-sm-block d-md-block d-lg-block d-xl-block">
+                  Yesterday
+                </span>
+                <span class=" d-block d-sm-none">
+                  <i class=" tim-icons icon-tap-02"> </i>
+                </span>
+              </label>
+
+              <label class=" btn btn-sm btn-danger btn-simple mx-1 mb-0" [ngClass]="{'active':clicked===true}">
+                <div #weeknextActionDates class="cursor-pointer d-none">
+                  <i class="fas fa-filter" style="color: white;"></i>&nbsp;
+                </div>
+                <span id="weeknextActionDates" class=" d-sm-block d-md-block d-lg-block d-xl-block">
+                  {{weekdatecustomfetch}}
+                </span>
+                <span class=" d-block d-sm-none">
+                  <i class=" tim-icons icon-tap-02"> </i>
+                </span>
+              </label>
+
+            </span>
+
+            <span class="py-0 px-1 d-flex align-items-center">
+              <button type="button" class="btn btn-secondary buttonwithicon p-2 mb-0" (click)="planRefresh()">Reset <i
+                  class="fas fa-redo"></i></button>
+              <!-- <button type="button" class="mb-0 reset_btn" (click)="planRefresh()">Reset<i
+                      class="fas fa-redo pl-1"></i></button> -->
+            </span>
+          </div>
+
+        </div>
+
+        <div class="col-xl-12 col-md-12 col-sm-12 m-0">
+          <div class="card position-relative" style="box-shadow: 0px 0px 4px 0px #AFAFAF40;">
+            <div class="card-body"
+              style="padding-inline:0.5rem !important;padding-top: 0rem !important;padding-bottom: 1rem !important;">
+              <div class="button_section d-flex py-2 justify-content-between align-items-center">
+                <div class="p-0">
+                  <h6 class="hoverclass m-0">
+                    Planned VS Done Summary
+                  </h6>
+                </div>
+
+                <div class="d-flex align-items-center" style="gap:0.5rem">
+
+                  <div class="planleadassign" [ngClass]="{'blurred':isLoading}">
+
+                    <a class="add_class weekend_section" (click)="planSelectedTime('weekend')">
+                      Weekend
+                    </a>
+
+                    <a class="add_class weekdays_section" (click)="planSelectedTime('weekdays')">
+                      Weekdays
+                    </a>
+
+                  </div>
+
+                  <!-- <label class="mx-1 m-0 d-flex plan_date_selection">
+                    <div #weeknextActionDates class="cursor-pointer">
+                      <i class="fas fa-calendar"
+                        style="color: #004A84;font-size: 12px;padding-right: 0.2rem;"></i>&nbsp;
+                    </div>
+                    <span id="weeknextActionDates" class=" d-none d-sm-block d-md-block d-lg-block d-xl-block">
+                      {{weekdatecustomfetch}}
+                    </span>
+                    <span class=" d-block d-sm-none">
+                      <i class=" tim-icons icon-tap-02"> </i>
+                    </span>
+                  </label> -->
+
+                  <!-- <button type="button" class="btn btn-primary mb-0 reset_btn" (click)="planRefresh()"><i
+                      class="fas fa-redo pr-1"></i></button> -->
+                </div>
+
+              </div>
+              <div class="table-responsive " *ngIf="!isLoading">
+                <div class="col-12 p-0 d-flex justify-content-between align-items-center equal">
+                  <div class="text-center py-2 font_pop " style="background: #558FA8;color: #ffffff;">
+                    Stages
+                  </div>
+                  <div class="text-center py-2 font_pop" style="background: #CAEDFF;color: #004568;">
+                    <span *ngIf="isFuture">Total Planned</span>
+                    <span *ngIf="!isFuture">Plans Overdued</span>
+                  </div>
+                  <!-- <div class="text-center py-2 font_pop" style="background: #E1DEFD;color: #170988;" *ngIf="isFuture">
+                    Upcoming
+                  </div> -->
+                  <div class="text-center py-2 font_pop" style="background: #E6FFC9;color: #1F3900;">
+                    Done
+                  </div>
+                  <div class="text-center py-2 font_pop" style="background: #FFF1C8;color: #624A00;">
+                    Rescheduled
+                  </div>
+                  <!-- <div class="text-center py-2 font_pop" style="background: #FFD7C7;color: #971B1D;">
+                    Overdue
+                  </div> -->
+                  <div class="text-center py-2 font_pop" style="background: #EBEBEB;color: #434343;">
+                    Unplanned
+                  </div>
+                </div>
+                <div class="col-12 p-0 d-flex justify-content-between align-items-center equal"
+                  *ngFor="let plan of planOverdue" style="border-block: 1px solid #EAEAEA">
+
+                  <div class="text-center py-3 font_pop" [style.background]="plan.backgroundColor"
+                    [style.color]="plan.textColor" (click)="getAllPlannedOverduesListing(plan.lead_stage,'')">
+                    {{plan.lead_stage}}
+                  </div>
+
+                  <div class="text-center py-3 cursor-pointer" style="border-inline: 0.5px solid #EAEAEA;"
+                    (click)="getAllPlannedOverduesListing(plan.lead_stage,'totalplanned')">
+                    <span
+                      [ngClass]="{'highlight_plan_stage_status' : selectedPlanStage == plan.lead_stage && selectedPlanStatus == 'totalplanned'}">{{plan.total_planned}}</span>
+                  </div>
+
+                  <!-- <div class="text-center py-3 cursor-pointer" style="border-inline: 0.5px solid #EAEAEA;"
+                    *ngIf="isFuture" (click)="getAllPlannedOverduesListing(plan.lead_stage,'upcoming')">
+                    <span
+                      [ngClass]="{'highlight_plan_stage_status' : selectedPlanStage == plan.lead_stage && selectedPlanStatus == 'upcoming'}">{{plan.upcoming_counts}}</span>
+                  </div> -->
+
+                  <div class="text-center py-3 cursor-pointer" style="border-inline: 0.5px solid #EAEAEA;"
+                    (click)="getAllPlannedOverduesListing(plan.lead_stage,'done')">
+                    <span
+                      [ngClass]="{'highlight_plan_stage_status' : selectedPlanStage == plan.lead_stage && selectedPlanStatus == 'done'}">{{plan.done_counts}}</span>
+                  </div>
+
+                  <div class="text-center py-3 cursor-pointer" style="border-inline: 0.5px solid #EAEAEA;"
+                    (click)="getAllPlannedOverduesListing(plan.lead_stage,'rescheduled')">
+                    <span
+                      [ngClass]="{'highlight_plan_stage_status' : selectedPlanStage == plan.lead_stage && selectedPlanStatus == 'rescheduled'}">{{plan.rescheduled_counts}}</span>
+                  </div>
+
+                  <!-- <div class="text-center py-3 cursor-pointer" style="border-inline: 0.5px solid #EAEAEA;"
+                    (click)="getAllPlannedOverduesListing(plan.lead_stage,'overdue')">
+                    <span
+                      [ngClass]="{'highlight_plan_stage_status' : selectedPlanStage == plan.lead_stage && selectedPlanStatus == 'overdue'}">{{plan.overdue_counts}}</span>
+                  </div> -->
+
+                  <div class="text-center py-3 cursor-pointer" style="border-inline: 0.5px solid #EAEAEA;"
+                    (click)="getAllPlannedOverduesListing(plan.lead_stage,'unplanned')">
+                    <span
+                      [ngClass]="{'highlight_plan_stage_status' : selectedPlanStage == plan.lead_stage && selectedPlanStatus == 'unplanned'}">{{plan.unplanned_counts}}</span>
+                  </div>
+
+                </div>
+                <div class="col-12 p-0 not_found" *ngIf="planOverdue?.length == 0">
+                  No Data Found
+                </div>
+              </div>
+              <div *ngIf="isLoading">
+                <div class="skeleton-row" *ngFor="let i of [1,2,3]"></div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="col-xl-12 col-md-12 col-sm-12 p-0">
+          <div id="filtermaindiv" class="filterChips my-2 ml-2">
+            <!-- property filtered data   -->
+            <span *ngIf="propertyfilterview && propertyid != ''">
+              <div class="p-2 chip">
+                {{propertyname}}
+                <span class="closebtn" (click)="propertyclose()">&times;</span>
+              </div>
+            </span>
+            <!-- executive filtered data   -->
+            <span *ngIf="executivefilterview && execid != ''">
+              <div class="p-2 chip">
+                {{execname}}
+                <span class="closebtn" (click)="executiveclose()">&times;</span>
+              </div>
+            </span>
+            <!-- source filtered data   -->
+            <span *ngIf="sourceFilter && source != ''">
+              <div class="p-2 chip">
+                {{source == 'GR - Microsite' ? 'GR - campaign' : source}}
+                <span class="closebtn" (click)="sourceClose()">&times;</span>
+              </div>
+            </span>
+            <!-- <span *ngIf="categeoryfilterview && categoryStageName != '' && categoryStage != ''">
+              <div class="p-2 chip" *ngIf="categeoryfilterview && categoryStageName != '' && categoryStage != ''">
+                {{categoryStageName}}
+                <span class="closebtn" (click)="stageclose()">&times;</span>
+              </div>
+            </span> -->
+          </div>
+        </div>
+
+        <!-- table Code -->
+        <div class="col-xl-12 col-md-12 col-sm-12 p-0">
+          <div class="table-container plans_table">
+
+            <div class="CSassigned_table" #scrollContainer>
+              <div class="crm-sub-container padding-medium-full">
+                <div class="panel-1 crm-auto-scrollrm panel-content">
+                  <table class="table align-items-center mb-0" infinite-scroll [fromRoot]="true" [scrollWindow]="false"
+                    [infiniteScrollDistance]="2" [infiniteScrollThrottle]="50" (scrolled)="loadmoreForPlan()"
+                    [infiniteScrollContainer]="'.CSassigned_table'">
+                    <thead>
+                      <tr>
+                        <th style="width: 5%;">Sl.No</th>
+                        <th>Name</th>
+                        <th>Number</th>
+                        <th>Property</th>
+                        <th *ngIf="role_type == 1 || roleid == 1 || roleid == 2">Executive</th>
+                        <th>Stage</th>
+                        <th>Date</th>
+                      </tr>
+                    </thead>
+
+                    <tbody *ngIf="plannedOverdueListingData?.length > 0">
+                      <tr *ngFor="let plan of plannedOverdueListingData; let i = index">
+                        <td class="text-center">{{i+1}}</td>
+                        <td>
+                          <a style="color: #0B7AB2;text-decoration: none !important;cursor: pointer;"
+                            routerLink="/mandate-customers/{{plan.lead_id}}/{{plan.exec_id}}/{{'0'}}/{{'mandate'}}/{{plan.property_id}}">{{plan.cust_name}}
+                            <div *ngIf="roleid == 1 || roleid == 2">{{plan?.cust_number}}</div>
+                          </a>
+                        </td>
+                        <td>
+                          <div class="d-flex gap-3" *ngIf="callOption == 0">
+
+                            <span class="call_des cursor-pointer" *ngIf="plan?.cust_number && plan.lead_stage != 'Junk'"
+                              (click)="triggerCall(plan)" data-toggle="tooltip" data-placement="right"
+                              [attr.title]="'Click to Call: ' +  plan?.cust_number"><img
+                                src="../../../../assets/images/call_btn.png">
+                            </span>
+
+                            <span class="call_des cursor-pointer" *ngIf="plan?.cust_number"
+                              (click)="recordingList(plan)" data-toggle="tooltip" data-placement="right"
+                              title="Click to listen to the recordings"><img
+                                src="../../../../assets/images/play_btn.png">
+                            </span>
+
+                          </div>
+                          <div *ngIf="callOption == 1">{{plan?.cust_number}}</div>
+                        </td>
+                        <td>{{plan.property_name}}</td>
+                        <td *ngIf="role_type == 1 || roleid == 1 || roleid == 2">{{plan.exec_name}}</td>
+                        <td>{{(plan.lead_stage?plan.lead_stage:'---')}}</td>
+                        <td>{{plan.planned_date}}
+                        </td>
+                      </tr>
+                    </tbody>
+                    <tbody *ngIf="plannedOverdueListingData?.length == 0">
+                      <tr>
+                        <td colspan="6" class="text-center font-weight-bold pt-3">
+                          NO DATA FOUND ...!
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <div *ngIf=filterLoader class="main-lds-ring-div">
+    <img src="../../../assets/images/infinity_loader.gif">
+  </div>
+</body>
+
+
+<!-- ---------------------------- reassign table---------------------------- -->
+<!-- <div class="modal fade" id="assign_lead" tabindex="-1" role="dialog" aria-labelledby="defModalHead" aria-hidden="true">
+  <div class="modal-dialog assignlead_modal">
+    <div class="modal-content enquiry_modal_body" id="assign_leads">
+      <div class="modal-header">
+        <h4 class="col-10 m-0">Total Re-Assign Leads : {{reassignleadsCount}}</h4>
+        <div class="d-flex" style="gap: 0.2rem">
+          <label>Random Assign</label>
+          <div class="custom-control custom-switch">
+            <input type="checkbox" class="custom-control-input" id="customSwitch5" (change)="checkRandom($event)"
+              [disabled]="maxSelectedLabels == 1">
+            <label class="custom-control-label" for="customSwitch5"></label>
+          </div>
+        </div>
+        <button type="button" class="close" id="closereassignmodal" data-dismiss="modal"><span
+            aria-hidden="true">&times;</span><span class="sr-only">Close</span></button>
+      </div>
+      <div class="modal-body">
+        <div class="new_enquiry_form col-xs-12">
+          <form class="form-inline" name="form" novalidate>
+
+            <div class="form-group col-3 input_cmn_div">
+              <label class="font-bold">Select Property</label>
+              <select id="property_dropdown" class="form-control ui dropdown dashboard_dropdown mr-3"
+                (change)="reassignPropChange($event)">
+                <option value="" selected>Select Project</option>
+                <option *ngFor="let projects of mandateprojects" value="{{projects.property_idfk}}"
+                  [selected]="projects.property_idfk == selectedMandateProp">
+                  {{projects.property_info_name}}</option>
+              </select>
+            </div>
+
+            <div class="form-group col-3 input_cmn_div">
+              <label class="font-bold">Assign Executive Team</label>
+              <select id="team_dropdown" class="form-control ui dropdown dashboard_dropdown mr-1"
+                (change)="reassignExecTeam($event)">
+                <option value="" selected>All</option>
+                <option value="50002">Relationship Executives</option>
+                <option value="50014">Customersupport Executives</option>
+              </select>
+            </div>
+
+            <div class="form-group col-3 input_cmn_div">
+              <label class="font-bold">Assign To</label>
+              <p-multiSelect id="mandateExec_dropdown" [options]="reassignListExecutives"
+                [(ngModel)]="selectedEXECUTIVES" [filter]="true" optionLabel="name" #customersupport="ngModel"
+                name="customersupport" defaultLabel="Select Executives"
+                (onChange)="reAssignexecutiveSelect($event)"></p-multiSelect>
+            </div>
+
+            <div class="form-group col-3 input_cmn_div">
+              <label class="font-bold">Leads Count</label>
+              <select id="leadcount_dropdown" class="form-control ui fluid dropdown" (change)="selectcounts($event)">
+                <option style="display:none" value="" selected>Select Lead Count</option>
+                <option value="Manual">Manual Select</option>
+                <option value="5">5</option>
+                <option value="10">10</option>
+                <option value="20">20</option>
+                <option value="30">30</option>
+                <option value="40">40</option>
+                <option value="50">50</option>
+                <option value="60">60</option>
+                <option value="70">70</option>
+                <option value="80">80</option>
+                <option value="90">90</option>
+                <option value="100">100</option>
+                <option value="150">150</option>
+                <option value="200">200</option>
+                <option value="250">250</option>
+                <option value="300">300</option>
+                <option value="350">350</option>
+                <option value="400">400</option>
+                <option value="450">450</option>
+                <option value="500">500</option>
+              </select>
+            </div>
+
+            <div class="form-group col-2 input_cmn_div pt-3">
+              <button type="button" class="btn btn-warning" (click)="getAssignedLeadsList()">Assign Now</button>
+            </div>
+
+            <div class="assign_table1 pt-3">
+              <table id="start2" class="content_table_main table table-striped table-bordered" infinite-scroll
+                [fromRoot]="true" [scrollWindow]="false" [infiniteScrollDistance]="2" [infiniteScrollThrottle]="50"
+                [infiniteScrollContainer]="'.assign_table1'" (scrolled)="loadMoreassignedleads()">
+                <tbody class="enquiry_table_body">
+                  <tr *ngFor="let assign of callerleads; let i = index">
+                    <td>
+                      <div>
+                        <input type="checkbox" class="mr-4 loopcheckbox hidecheckbox" id="hidecheckboxid"
+                          value="{{assign}}" name='programming' (change)="getselectedleads()"
+                          [attr.data-assign]="assign | json" style="display: none;">
+                        <label>{{i+1}}</label>
+                      </div>
+                    </td>
+                    <td>
+                      <span
+                        *ngIf="(assign.leadDate | date: 'dd-MMM-yyyy') !== (assign?.latestDateTime | date: 'dd-MMM-yyyy')">
+                        {{assign?.latestDateTime | date: 'dd-MMM-yyyy'}},
+                        {{ assign?.latestDateTime | date: 'hh:mm a'}}
+                      </span>
+                      <hr class="m-0"
+                        *ngIf="(assign.leadDate | date: 'dd-MMM-yyyy') !== (assign?.latestDateTime | date: 'dd-MMM-yyyy')">
+                      <span style="font-size: 12px; font-weight: 300;display: block;" class="mt-1"
+                        *ngIf="(assign.leadDate | date: 'dd-MMM-yyyy') !== (assign?.latestDateTime | date: 'dd-MMM-yyyy')">First
+                        Received</span>
+                      <span style="font-size: 12px;font-weight: 300"
+                        *ngIf="(assign.leadDate | date: 'dd-MMM-yyyy') !== (assign?.latestDateTime | date: 'dd-MMM-yyyy')">{{assign.leadDate
+                        | date: 'dd-MMM-yyyy'}}, {{ assign.leadTime}} </span>
+                      <span
+                        *ngIf="((assign.leadDate | date: 'dd-MMM-yyyy') == (assign?.latestDateTime | date: 'dd-MMM-yyyy')) || assign?.latestDateTime == null">{{assign.leadDate
+                        | date: 'dd-MMM-yyyy'}}, {{ assign.leadTime}} </span>
+                    </td>
+                    <td style="width: 300px;">
+                      <div class="statuscard">{{assign.CustomerName}} </div>
+                    </td>
+                    <td>{{assign.number}}</td>
+                    <td>{{assign.source}}</td>
+                    <td>{{assign.propertyname}}</td>
+                    <td>{{assign.Executivename}}</td>
+                    <td>{{assign.assigneddate | date: 'dd-MMM-yyyy'}}</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div> -->
+<!-- ---------------------------- reassign table---------------------------- -->
+
+<!-- ----------------------------After reassign Info table---------------------------- -->
+<!-- <button type="button" data-toggle="modal" data-target="#reassigned_leads_modal" id="reassign_leads_detail"
+  style="display: none;">Show
+  Details</button>
+<div class="modal fade" id="reassigned_leads_modal" tabindex="-1" role="dialog" aria-labelledby="defModalHead"
+  aria-hidden="true">
+  <div class="modal-dialog reassignlead_modal">
+    <div class="modal-content enquiry_modal_body" id="reassign_leads">
+      <div class="modal-header">
+        <h4 class="col-10 m-0">Re-Assign Leads</h4>
+        <button type="button" class="close" data-dismiss="modal" (click)="closeDetailModal()"><span
+            aria-hidden="true">&times;</span><span class="sr-only">Close</span></button>
+      </div>
+      <div class="modal-body">
+        <div class="new_enquiry_form col-xs-12">
+          <div class="assign_table1 pt-3">
+            <table class="content_table_main table table-striped table-bordered" infinite-scroll [fromRoot]="true"
+              [scrollWindow]="false" [infiniteScrollDistance]="2" [infiniteScrollThrottle]="50"
+              [infiniteScrollContainer]="'.assign_table1'">
+              <thead>
+                <tr class="header">
+                  <th>#</th>
+                  <th>Name</th>
+                  <th>Fresh Assigned</th>
+                  <th>Re-Assigned</th>
+                  <th>Not Assigned</th>
+                  <th>Untouched Leads</th>
+                </tr>
+              </thead>
+              <tbody class="enquiry_table_body">
+                <tr *ngFor="let reassign of reassignedResponseInfo; let i = index">
+                  <td>
+                    <div>
+                      <label>{{i+1}}</label>
+                    </div>
+                  </td>
+                  <td>{{reassign.execname}}</td>
+                  <td>{{reassign.fresh}}</td>
+                  <td>{{reassign.reassigned}}</td>
+                  <td>
+                    <div>Already in Fresh - {{reassign.exsiting}}</div>
+                    <div>Leads Capacity Reached - {{reassign.leads_skipped_executive_capacity}}</div>
+                    <div>Gr-Swara-Leads - {{reassign.gr_swara_leads_skipped}}</div>
+                  </td>
+                  <td>{{(reassign.totalleads?reassign.totalleads:'---')}}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div> -->
+<!-- ----------------------------After reassign Info table---------------------------- -->
+
+<!-- Pop up modal for  call recordings  -->
+<button type="button" data-toggle="modal" data-target="#recordings_modal" id="call_record_modal_detail"
+  style="display: none;">Show Details</button>
+<div class="modal fade" id="recordings_modal" tabindex="-1" role="dialog" data-backdrop="static"
+  aria-labelledby="defModalHead" style="top: 45px !important;overflow: hidden;" aria-hidden="true">
+  <div class="modal-dialog call_lead_modal modal-lg">
+    <div class="modal-content enquiry_modal_body" id="call_leads">
+      <div class="call_recordings modal-header position-relative">
+        <h4 class="col-10 m-0 text-center d-flex justify-content-center align-items-center"
+          style="gap:0.5rem;font-size: 20px !important;font-weight: 500;color: white;">
+          Call Recordings
+        </h4>
+        <button type="button" class="close" data-dismiss="modal"
+          style="font-size: 25px !important;font-weight: 500;color: #ffffff !important; position: absolute;right: 10px;"><span
+            aria-hidden="true">&times;</span><span class="sr-only">Close</span></button>
+      </div>
+
+      <div class="modal-body">
+        <div class="col-12 d-flex">
+          <div class="col-4 pl-0">
+            <span class="font_12">Lead Name</span>
+            <div class="font_18">{{calledLead?.cust_name}}</div>
+          </div>
+
+          <div class="col-4">
+            <span class="font_12">Number</span>
+            <div class="font_18">{{calledLead?.cust_number}}</div>
+          </div>
+
+          <div class="col-4">
+            <span class="font_12">Last Updated</span>
+            <div class="font_18">{{calledLead?.lastupdated | date: 'dd-MMM-yyyy'}}</div>
+          </div>
+
+        </div>
+
+        <div class="col-12 py-0 py-3">
+          <hr>
+        </div>
+
+        <div class="col-12 pr-0">
+          <span style="font-size: 18px;color: #8C8C8C;"
+            *ngIf="roleid == 1 || roleid == 2 || role_type == 1">Assignees</span>
+
+          <div class="execnav-scrollable">
+            <ul class="execnav execnav-tabs col-12 pt-3" *ngIf="roleid == 1 || roleid == 2 || role_type == 1">
+              <li class="exec-item" *ngFor=" let exec of onRecordExecList;let i = index;">
+                <a class="exec-link" [class.active]="exec.Exec_IDFK == selectedRecordExec"
+                  (click)="getexecutiveId(exec)">{{exec.exec_name}}&nbsp;
+                </a>
+              </li>
+            </ul>
+            <div class="recordings_list_table" style="height: 300px !important;overflow: scroll;">
+              <table class="recordings_content_table_main table table-striped">
+                <thead>
+                  <tr class="header">
+                    <!-- ----------------------------sl no---------------------------- -->
+                    <th>Call Type</th>
+                    <th>Duration</th>
+                    <th>Start Time</th>
+                    <th>End Time</th>
+                    <th>Recordings</th>
+                  </tr>
+                </thead>
+                <tbody *ngIf="audioList?.length">
+                  <tr *ngFor="let leads of audioList; let i = index">
+                    <td>{{leads.direction}}</td>
+                    <td>{{leads.answeredtime}}</td>
+                    <td>{{leads.starttime}}</td>
+                    <td>{{leads.endtime}}</td>
+                    <td>
+                      <div style="flex-direction: column;">
+                        <audio class="media-item" [src]="leads.filename" controls (play)="onAudioPlay($event)">
+                          Your browser does not support the audio element.
+                        </audio>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+              <div class="text-center lead_norecord" *ngIf="! audioList?.length">
+                No Recordings Found.....
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+</div>
+<!-- Pop up modal for call recordings  -->

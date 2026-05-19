@@ -1,0 +1,527 @@
+<body class="g-sidenav-show  bg-gray-200">
+  <!-- HEADER -->
+  <app-header></app-header>
+  <!-- HEADER -->
+
+  <main class="main-content position-relative border-radius-lg max-height-vh-100"
+    [ngStyle]="{'margin-left': isSidebarHovered ? '16rem' : '3.5rem'}">
+
+    <div class="container-fluid pb-2 pl-0" style="padding-inline: 1rem !important;padding-top: 1.8rem !important;">
+      <div class="row">
+        <div class="col-12 mb-2">
+
+          <div class=" btn-group btn-group-toggle d-flex justify-content-between">
+
+            <div class="title">Priority Dashboard</div>
+
+            <div class="d-inline-flex">
+              <span class="p-0">
+
+                <label class=" btn btn-sm btn-danger btn-simple ml-1 mb-0" routerLink="/priority-dashboard"
+                  [queryParams]="{alltime: 1,from:fromdate, to:todate,dashtype:'dashboard',category:selectedCategory,propname:propertyname,property:propertyid,execid:execid,execname:execname,source:source}"
+                  [ngClass]="{'active':clicked1===true}">
+                  <input class=" d-none d-sm-none" name="options" type="radio" (click)="$event.stopPropagation()" />
+                  <span class="d-sm-block d-md-block d-lg-block d-xl-block">
+                    All Time
+                  </span>
+                  <span class=" d-block d-sm-none">
+                    <i class=" tim-icons icon-gift-2"> </i>
+                  </span>
+                </label>
+
+                <label class=" btn btn-sm btn-danger btn-simple ml-1 mb-0" routerLink="/priority-dashboard"
+                  [queryParams]="{todayvisited: 1,from:fromdate, to:todate,dashtype:'dashboard',category:selectedCategory,propname:propertyname,property:propertyid,execid:execid,execname:execname,source:source}"
+                  [ngClass]="{'active':clicked2===true}">
+                  <input class=" d-none" name="options" type="radio" (click)="$event.stopPropagation()" />
+
+                  <span class="d-sm-block d-md-block d-lg-block d-xl-block">
+                    Today
+                  </span>
+                  <span class=" d-block d-sm-none">
+                    <i class=" tim-icons icon-tap-02"> </i>
+                  </span>
+                </label>
+
+                <label class=" btn btn-sm btn-danger btn-simple mb-0" routerLink="/priority-dashboard"
+                  [queryParams]="{yesterdayvisited: 1,from:fromdate, to:todate,dashtype:'dashboard',category:selectedCategory,propname:propertyname,property:propertyid,execid:execid,execname:execname,source:source}"
+                  [ngClass]="{'active':clicked3===true}">
+                  <input checked="checked" class=" d-none d-sm-none" name="options" type="radio"
+                    (click)="$event.stopPropagation()" />
+
+                  <span class="d-sm-block d-md-block d-lg-block d-xl-block">
+                    Yesterday
+                  </span>
+                  <span class=" d-block d-sm-none">
+                    <i class=" tim-icons icon-single-02"> </i>
+                  </span>
+                </label>
+
+                <label class=" btn btn-sm btn-danger btn-simple mx-1 mb-0" [ngClass]="{'active':clicked===true}">
+                  <div #nextActionDates class="cursor-pointer d-none">
+                    <i class="fas fa-filter" style="color: white;"></i>&nbsp;
+                  </div>
+                  <span id="nextActionDates" class=" d-sm-block d-md-block d-lg-block d-xl-block">
+                    {{datecustomfetch}}
+                  </span>
+                  <span class=" d-block d-sm-none">
+                    <i class=" tim-icons icon-tap-02"> </i>
+                  </span>
+                </label>
+
+              </span>
+
+              <span class="reset_btn py-0 px-1">
+                <button type="button" class="btn btn-secondary buttonwithicon p-2 mb-0" (click)="refresh()">Reset <i
+                    class="fas fa-redo"></i></button>
+              </span>
+
+            </div>
+
+          </div>
+        </div>
+
+        <div class="col-xl-12 col-md-12 col-sm-12 m-0 p-0">
+          <div class="row m-0 p-0">
+
+            <div class="col-xl-4 col-md-4 col-sm-12 mb-xl-0 mb-0">
+              <div class="card-header p-0"
+                [ngStyle]="{'border' :  selectedCategory == 'Hot Leads' || selectedCategory == 'Hot Visits' ? '2px solid #F2591F' : '2px solid white'}"
+                style="border-radius: 10px !important;background: linear-gradient(261.88deg, #FF814E -252.69%, #FFFFFF 52.51%);box-shadow: 0px 2px 3.1px 0px #959DA533;">
+                <div class="d-flex justify-content-between p-0">
+                  <div class="d-flex col-9 p-0 justify-content-between">
+                    <a class="cursor-pointer col-6 py-3 px-3" (click)="getCategoryLeads('Hot Leads')"
+                      [ngClass]="{'hot_leads_active' : selectedCategory == 'Hot Leads'}">
+                      <p class="above_label_size mb-0">Hot Leads</p>
+                      <h4 class="mb-0 above_count_size">{{hotleadsCount}}</h4>
+                    </a>
+                    <a class="cursor-pointer col-6 py-3 px-3" (click)="getCategoryLeads('Hot Visits')"
+                      [ngClass]="{'hot_visits_active' : selectedCategory == 'Hot Visits'}">
+                      <p class="above_label_size mb-0">Hot Visits</p>
+                      <h4 class="mb-0 above_count_size">{{hotvisitsCount}}</h4>
+                    </a>
+                  </div>
+                  <div class="col-3 py-3 px-3 text-center">
+                    <img class="setting_icon" src="../../../assets/images/dash_hot_icon.svg" alt="">
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-xl-4 col-md-4 col-sm-12 mb-xl-0 mb-0">
+              <div class="card-header p-0"
+                [ngStyle]="{'border' :  selectedCategory == 'Warm Leads' || selectedCategory == 'Warm Visits' ? '2px solid #F5BD00' : '2px solid white'}"
+                style="border-radius: 10px !important;background: linear-gradient(261.88deg, #FDE25D -252.69%, #FFFFFF 52.51%);box-shadow: 0px 2px 3.1px 0px #959DA533;">
+                <div class="d-flex justify-content-between p-0">
+                  <div class="d-flex col-9 p-0 justify-content-between">
+                    <a class="cursor-pointer col-6 py-3 px-3" (click)="getCategoryLeads('Warm Leads')"
+                      [ngClass]="{'warm_leads_active' : selectedCategory == 'Warm Leads'}">
+                      <p class="above_label_size mb-0">Warm Leads</p>
+                      <h4 class="mb-0 above_count_size">{{warmleadsCount}}</h4>
+                    </a>
+                    <a class="cursor-pointer col-6 py-3 px-3" (click)="getCategoryLeads('Warm Visits')"
+                      [ngClass]="{'warm_visits_active' : selectedCategory == 'Warm Visits'}">
+                      <p class="above_label_size mb-0">Warm Visits</p>
+                      <h4 class="mb-0 above_count_size">{{warmvisitsCount}}</h4>
+                    </a>
+                  </div>
+                  <div class="col-3 py-3 px-3 text-center">
+                    <img class="setting_icon" src="../../../assets/images/dash_warm_icon.svg" alt="">
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-xl-4 col-md-4 col-sm-12 mb-xl-0 mb-0">
+              <div class="card-header p-0"
+                [ngStyle]="{'border' : selectedCategory == 'Cold Leads' || selectedCategory == 'Cold Visits' ? '2px solid #22729B' : '2px solid white'}"
+                style="border-radius: 10px !important;background: linear-gradient(254.46deg, #5CC8FF -140.92%, #FFFFFF 54.02%);box-shadow: 0px 2px 3.1px 0px #959DA533;">
+                <div class="d-flex justify-content-between">
+                  <div class="col-9 p-0 d-flex justify-content-between">
+
+                    <a class="cursor-pointer col-6 py-3 px-3" (click)="getCategoryLeads('Cold Leads')"
+                      [ngClass]="{'cold_leads_active' : selectedCategory == 'Cold Leads'}">
+                      <p class="mb-0 above_label_size">Cold Leads</p>
+                      <h4 class="mb-0 above_count_size">{{coldleadsCount}}</h4>
+                    </a>
+
+                    <a class="cursor-pointer col-6 py-3 px-3" (click)="getCategoryLeads('Cold Visits')"
+                      [ngClass]="{'cold_visits_active' : selectedCategory == 'Cold Visits'}">
+                      <p class="mb-0 above_label_size">Cold Visits</p>
+                      <h4 class="mb-0 above_count_size">{{coldvisitsCount}}</h4>
+                    </a>
+                  </div>
+                  <div class="py-3 px-3 col-3 text-center">
+                    <img class="setting_icon" src="../../../assets/images/dash_cold_icon.svg" alt="">
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+
+        <div class="col-xl-12 col-md-12 col-sm-12 p-0">
+          <div id="filtermaindiv" class="filterChips my-2 ml-2">
+            <!-- property filtered data   -->
+            <span *ngIf="propertyfilterview && propertyid != ''">
+              <div class="p-2 chip">
+                {{propertyname}}
+                <span class="closebtn" (click)="propertyclose()">&times;</span>
+              </div>
+            </span>
+            <!-- executive filtered data   -->
+            <span *ngIf="executivefilterview && execid != ''">
+              <div class="p-2 chip">
+                {{execname}}
+                <span class="closebtn" (click)="executiveclose()">&times;</span>
+              </div>
+            </span>
+            <!-- source filtered data   -->
+            <span *ngIf="sourceFilter && source != ''">
+              <div class="p-2 chip">
+                {{source == 'GR - Microsite' ? 'GR - campaign' : source}}
+                <span class="closebtn" (click)="sourceClose()">&times;</span>
+              </div>
+            </span>
+            <!-- <span *ngIf="categeoryfilterview && categoryStageName != '' && categoryStage != ''">
+              <div class="p-2 chip" *ngIf="categeoryfilterview && categoryStageName != '' && categoryStage != ''">
+                {{categoryStageName}}
+                <span class="closebtn" (click)="stageclose()">&times;</span>
+              </div>
+            </span> -->
+          </div>
+        </div>
+
+        <!-- table Code -->
+        <div class="col-xl-12 col-md-12 col-sm-12 p-0">
+          <div class="table-container"
+            [ngStyle]="{'border' : selectedCategory == 'Hot Leads' || selectedCategory == 'Hot Visits' ? '1px solid #F2591F' : selectedCategory == 'Warm Leads' || selectedCategory == 'Warm Visits' ? '1px solid #F5BD00' : selectedCategory == 'Cold Leads' || selectedCategory == 'Cold Visits' ? '1px solid #005783' : 'white'}">
+            <div id="filtermaindiv" class="filterspan"
+              [ngStyle]="{'color' : selectedCategory == 'Hot Leads' || selectedCategory == 'Hot Visits' ? '#F2591F' : selectedCategory == 'Warm Leads' || selectedCategory == 'Warm Visits' ? '#F5BD00' : selectedCategory == 'Cold Leads' || selectedCategory == 'Cold Visits' ? '#005783': 'black' ,
+                      'background' :selectedCategory == 'Hot Leads' || selectedCategory == 'Hot Visits' ? '#FFCFBC' : selectedCategory == 'Warm Leads' || selectedCategory == 'Warm Visits' ? '#FFEFBC' : selectedCategory == 'Cold Leads' || selectedCategory == 'Cold Visits' ? '#B4E7FF': 'white' }">
+              <span class="col-xl-12 col-md-12 col-sm-12">
+                {{selectedCategory}}
+              </span>
+            </div>
+
+            <div class="CSassigned_table" #scrollContainer>
+              <div class="crm-sub-container padding-medium-full">
+                <div class="panel-1 crm-auto-scrollrm panel-content">
+                  <table class="content_table_main table" infinite-scroll [fromRoot]="true" [scrollWindow]="false"
+                    [infiniteScrollDistance]="2" [infiniteScrollThrottle]="50" (scrolled)="loadMoreassignedleads()"
+                    [infiniteScrollContainer]="'.CSassigned_table'">
+                    <thead>
+                      <tr class="header">
+                        <th class="text-center" style="width: 5%;">#</th>
+                        <th>Name</th>
+                        <th *ngIf="roleid == '1' || roleid == '2' || roleid == '50013' || roleid == '50014'">
+                          <div class="d-flex gap-3">
+                            <span>Source</span>
+                            <div class="">
+                              <button class="btn btn-primary mb-0" type="button" id="bookingLeadDropdown_source"
+                                data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"
+                                style="padding: 0px 5px !important;">
+                                <i class="fas fa-chevron-down" style="color: #0B7AB2;font-size: 14px;"></i>
+                              </button>
+                              <div class="dropdown-menu propertyBasedFilter"
+                                aria-labelledby="bookingLeadDropdown_source"
+                                style="cursor:pointer; max-height: 250px;max-width: auto;overflow-y: auto;overflow-x: hidden;box-shadow: 0px 0px 9px 0px #6363630D;">
+                                <!-- Filter Search  input -->
+                                <div class="dropdown-search-container"><input type="text"
+                                    class="form-control sourcesearch" placeholder="Search..."
+                                    [(ngModel)]="searchTerm_source" (input)="filtersource()"
+                                    style="margin-bottom: 2px;padding-inline: 5px;"></div>
+                                <!-- Dropdown items with checkboxes -->
+                                <div class="source_list_checkbox">
+                                  <div *ngFor="let sourcelist of sourcelist">
+                                    <label class="dropdown-item dropDownCursor mb-1">
+                                      <input type="checkbox" class="mr-2 loopcheckbox hidesourcecheckbox"
+                                        id="hidesourcecheckboxid" value="{{sourcelist?.source}}" name='sourceFilter'
+                                        (change)="onCheckboxChangesource()">
+                                      {{ sourcelist.source }}
+                                    </label>
+                                  </div>
+                                </div>
+
+                              </div>
+                            </div>
+                          </div>
+                        </th>
+                        <th>
+                          <div class="d-flex gap-3">
+                            <span>Property</span>
+                            <div>
+                              <button class="btn btn-primary mb-0" type="button" id="bookingLeadDropdown"
+                                data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"
+                                style="padding: 0px 5px !important;">
+                                <i class="fas fa-chevron-down" style="color: #0B7AB2;font-size: 14px;"></i>
+                              </button>
+                              <div class="dropdown-menu propertyBasedFilter" aria-labelledby="bookingLeadDropdown"
+                                style="cursor:pointer; max-height: 250px;max-width: 250px;overflow-y: auto;box-shadow: 0px 0px 9px 0px #6363630D;">
+                                <!-- Filter Search  input -->
+                                <div class="dropdown-search-container"><input type="text"
+                                    class="form-control propsearch" placeholder="Search..." [(ngModel)]="searchTerm"
+                                    (input)="filterProjects()" style="margin-bottom: 2px;padding-inline: 5px;">
+                                </div>
+                                <!-- Dropdown items with checkboxes -->
+                                <div *ngIf="mandateprojects?.length">
+                                  <div *ngFor="let project of mandateprojects">
+                                    <label class="dropdown-item dropDownCursor mb-1">
+                                      <span (click)="onCheckboxChange(project)">{{ project.property_info_name }}</span>
+                                    </label>
+                                  </div>
+                                </div>
+                                <div *ngIf="!mandateprojects?.length" class="text-center" style="color: #666666;">
+                                  <h4>No Properties Found</h4>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </th>
+                        <th>Stage</th>
+                        <th *ngIf="roleid == '1' || roleid == '2' || role_type == '1'">
+                          <div class="d-flex gap-3">
+                            <span>Assigned To</span>
+                            <div>
+                              <button class="btn btn-primary mb-0" type="button" id="executiveDropdown"
+                                data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"
+                                style="padding: 0px 5px !important;">
+                                <i class="fas fa-chevron-down" style="color: #0B7AB2;font-size: 14px;"></i>
+                              </button>
+                              <div class="dropdown-menu executiveBasedFilter" aria-labelledby="executiveDropdown"
+                                style="cursor:pointer; max-height: 250px;max-width: 250px;overflow-y: auto;box-shadow: 0px 0px 9px 0px #6363630D;">
+                                <!-- Filter Search  input -->
+                                <div class="dropdown-search-container"><input type="text"
+                                    class="form-control executivesearch" placeholder="Search..."
+                                    [(ngModel)]="searchTerm_executive" (input)="filterExecutive()"
+                                    style="margin-bottom: 2px;padding-inline: 5px;"></div>
+                                <!-- Dropdown items with checkboxes -->
+                                <div *ngIf="mandateexecutives?.length">
+                                  <div *ngFor="let exec of mandateexecutives">
+                                    <label class="dropdown-item dropDownCursor mb-1">
+                                      <input type="checkbox" class="mr-2 loopcheckbox hideExecutivecheckbox"
+                                        id="hideExecutivecheckboxid" value="{{exec?.id}}" name='executiveFilter'
+                                        (change)="onCheckboxExecutiveChange()">
+                                      {{ exec.name }}
+                                    </label>
+                                  </div>
+                                </div>
+                                <div *ngIf="!mandateexecutives?.length" class="text-center" style="color: #666666;">
+                                  <h4>No Executives Found</h4>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </th>
+                        <th>Next Action</th>
+                        <th>Remarks</th>
+                      </tr>
+                    </thead>
+                    <tbody *ngIf="callerleads?.length" class="enquiry_table_body">
+                      <tr *ngFor="let leads of callerleads; let i = index">
+                        <td class="text-center">{{i+1}}</td>
+                        <td *ngIf="roleid == 1 || roleid == '2'">
+                          <a class="btn_style cursor-pointer d-flex gap-3" style="font-size: 14px;"
+                            (click)="detailsPageRedirection()">
+                            <span (click)="redirectTo(leads)">{{leads.CustomerName}}
+                            </span>
+                            <span class="d-flex" *ngIf="leads?.qualified_leads == '2'"><img
+                                src="../../../assets/images/qualified.svg" style="width: 20px;"></span>
+                            <span class="d-flex" *ngIf="leads?.qualified_leads == '3'"><img
+                                src="../../../assets/images/not_qualified.svg" style="width: 20px;">
+                            </span>
+                          </a>
+                          <div>
+                            <div class="d-flex gap-3" *ngIf="callOption == 0"
+                              [ngStyle]="{'color': (todaysdateforcompare > leads?.nextactiondate && ( normalcallparam || usvParam || rsvParam || fnParam)) ? 'red' : '' , 'opacity' : (todaysdateforcompare > leads?.nextactiondate && (normalcallparam || usvParam || rsvParam || fnParam)) ? '' :''}">
+                              <span class="call_des" *ngIf="leads.number" (click)="triggerCall(leads)"
+                                data-toggle="tooltip" data-placement="right"
+                                [attr.title]="'Click to Call: ' +  ((roleid != 50001 && roleid != 50002) || (leads.laststage != fresh || (leads?.Leadphase != 'Fresh' || (leads?.Leadphase == 'Fresh' && leads.followupreason == 8))) ? leads?.number : 'xxxxxxxxxx')"><img
+                                  src="../../../assets/images/call_btn.png"></span>
+                              <span class="call_des"
+                                *ngIf="leads.number && ((leads.Leadphase != 'Fresh' || (leads.Leadphase == 'Fresh' && leads.followupreason == 8)) || (roleid == 1 || roleid == 2))"
+                                (click)="recordingList(leads)" data-toggle="tooltip" data-placement="right"
+                                title="Click to listen to the recordings"><img
+                                  src="../../../assets/images/play_btn.png">
+                              </span>
+                            </div>
+                            <div *ngIf="callOption == 1"
+                              [ngStyle]="{'color': (todaysdateforcompare > leads?.nextactiondate && ( normalcallparam || usvParam || rsvParam || fnParam)) ? 'red' : '' , 'opacity' : (todaysdateforcompare > leads?.nextactiondate && (normalcallparam || usvParam || rsvParam || fnParam)) ? '' :''}">
+                              {{leads?.number}}</div>
+                          </div>
+                        </td>
+
+                        <td *ngIf="roleid != 1 && roleid != '2'">
+                          <a class="btn_style cursor-pointer" style="font-size: 14px;"
+                            (click)="detailsPageRedirection()">
+                            <span (click)="redirectTo(leads)">{{leads.CustomerName}}</span>
+                            <div class="d-flex gap-3" *ngIf="callOption == 0"
+                              [ngStyle]="{'color': (todaysdateforcompare > leads?.nextactiondate && ( normalcallparam || usvParam || rsvParam || fnParam)) ? 'red' : '' , 'opacity' : (todaysdateforcompare > leads?.nextactiondate && (normalcallparam || usvParam || rsvParam || fnParam)) ? '' :''}">
+                              <span class="call_des" *ngIf="leads.number" (click)="triggerCall(leads)"
+                                data-toggle="tooltip" data-placement="right"
+                                [attr.title]="'Click to Call: ' +  (((roleid != 50001 && roleid != 50002) || (leads?.Leadphase != 'Fresh' || (leads?.Leadphase == 'Fresh' && leads.followupreason == 8))) ? leads?.number : 'xxxxxxxxxx')"><img
+                                  src="../../../assets/images/call_btn.png"></span>
+                              <span class="call_des"
+                                *ngIf="leads.number && ((leads.Leadphase != 'Fresh' || (leads.Leadphase == 'Fresh' && leads.followupreason == 8)) || (roleid == 1 || roleid == 2))"
+                                (click)="recordingList(leads)" data-toggle="tooltip" data-placement="right"
+                                title="Click to listen to the recordings"><img
+                                  src="../../../assets/images/play_btn.png">
+                              </span>
+                            </div>
+                            <div *ngIf="callOption == 1"
+                              [ngStyle]="{'color': (todaysdateforcompare > leads?.nextactiondate && ( normalcallparam || usvParam || rsvParam || fnParam)) ? 'red' : '' , 'opacity' : (todaysdateforcompare > leads?.nextactiondate && (normalcallparam || usvParam || rsvParam || fnParam)) ? '' :''}">
+                              {{leads?.number}}</div>
+                          </a>
+                        </td>
+
+                        <td *ngIf="roleid == '1' || roleid == '2' || roleid == '50013' || roleid == '50014'">
+                          {{leads.source ==
+                          'GR - Microsite' ? 'GR - campaign' :
+                          leads.source}}
+                        </td>
+
+                        <td>{{leads.propertyname}}</td>
+
+                        <td>{{leads.Leadphase}}</td>
+
+                        <td *ngIf="roleid == '1' || roleid == '2' || role_type == '1'">{{leads.Executivename}}</td>
+
+                        <td>{{leads.nextactiondate | date: 'dd-MMM-yyyy'}}
+                          <div>{{leads.nextactiontime}}</div>
+                        </td>
+
+                        <td>
+                          <div style="overflow: hidden;white-space: normal;width: 250px;">
+                            <div style="word-wrap: break-word;"
+                              *ngIf="(leads.visitremarks && leads.visitremarks != 'got this lead from Admin' && leads.visitremarks != 'got this new lead Admin')">
+                              {{leads.visitremarks}}</div>
+                            <hr class="m-0"
+                              *ngIf="(leads.visitremarks && leads.visitremarks != 'got this lead from Admin' && leads.visitremarks != 'got this new lead Admin') && leads.manualremarks">
+                            {{leads.manualremarks}}
+                          </div>
+
+                          <div style="font-size: 18px;font-style: italic;font-weight: 900;text-align: center;"
+                            *ngIf="(leads.manualremarks == null && (leads.visitremarks == null || leads.visitremarks == 'got this lead from Admin' || leads.visitremarks == 'got this new lead Admin'))">
+                            No Remarks
+                          </div>
+                        </td>
+
+                      </tr>
+                    </tbody>
+                    <tbody *ngIf="!callerleads?.length">
+                      <tr>
+                        <td colspan="8" class="text-center font-weight-bold pt-5">
+                          No Leads Found.....!
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <div *ngIf=filterLoader class="main-lds-ring-div">
+    <img src="../../../assets/images/infinity_loader.gif">
+  </div>
+</body>
+
+<!-- Pop up modal for  call recordings  -->
+<button type="button" data-toggle="modal" data-target="#recordings_modal" id="call_record_modal_detail"
+  style="display: none;">Show Details</button>
+<div class="modal fade" id="recordings_modal" tabindex="-1" role="dialog" data-backdrop="static"
+  aria-labelledby="defModalHead" style="top: 45px !important;overflow: hidden;" aria-hidden="true">
+  <div class="modal-dialog call_lead_modal modal-lg">
+    <div class="modal-content enquiry_modal_body" id="call_leads">
+      <div class="call_recordings modal-header position-relative">
+        <h4 class="col-10 m-0 text-center d-flex justify-content-center align-items-center"
+          style="gap:0.5rem;font-size: 20px !important;font-weight: 500;color: white;">
+          Call Recordings
+        </h4>
+        <button type="button" class="close" data-dismiss="modal"
+          style="font-size: 25px !important;font-weight: 500;color: #ffffff !important; position: absolute;right: 10px;"><span
+            aria-hidden="true">&times;</span><span class="sr-only">Close</span></button>
+      </div>
+
+      <div class="modal-body">
+        <div class="col-12 d-flex">
+          <div class="col-4 pl-0">
+            <span class="font_12">Lead Name</span>
+            <div class="font_18">{{calledLead?.CustomerName}}</div>
+          </div>
+
+          <div class="col-4">
+            <span class="font_12">Number</span>
+            <div class="font_18">{{calledLead?.number}}</div>
+          </div>
+
+          <div class="col-4">
+            <span class="font_12">Last Updated</span>
+            <div class="font_18">{{calledLead?.lastupdated | date: 'dd-MMM-yyyy'}}</div>
+          </div>
+
+        </div>
+
+        <div class="col-12 py-0 py-3">
+          <hr>
+        </div>
+
+        <div class="col-12 pr-0">
+          <span style="font-size: 18px;color: #8C8C8C;"
+            *ngIf="roleid == 1 || roleid == 2 || role_type == 1">Assignees</span>
+
+          <div class="execnav-scrollable">
+            <ul class="execnav execnav-tabs col-12 pt-3" *ngIf="roleid == 1 || roleid == 2 || role_type == 1">
+              <li class="exec-item" *ngFor=" let exec of onRecordExecList;let i = index;">
+                <a class="exec-link" [class.active]="exec.Exec_IDFK == selectedRecordExec"
+                  (click)="getexecutiveId(exec)">{{exec.exec_name}}&nbsp;
+                </a>
+              </li>
+            </ul>
+            <div class="recordings_list_table" style="height: 300px !important;overflow: scroll;">
+              <table class="recordings_content_table_main table">
+                <thead>
+                  <tr class="header">
+                    <!-- ----------------------------sl no---------------------------- -->
+                    <th>Call Type</th>
+                    <th>Duration</th>
+                    <th>Start Time</th>
+                    <th>End Time</th>
+                    <th>Recordings</th>
+                  </tr>
+                </thead>
+                <tbody *ngIf="audioList?.length">
+                  <tr *ngFor="let leads of audioList; let i = index">
+                    <td>{{leads.direction}}</td>
+                    <td>{{leads.answeredtime}}</td>
+                    <td>{{leads.starttime}}</td>
+                    <td>{{leads.endtime}}</td>
+                    <td>
+                      <div style="flex-direction: column;">
+                        <audio class="media-item" [src]="leads.filename" controls (play)="onAudioPlay($event)">
+                          Your browser does not support the audio element.
+                        </audio>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+              <div class="text-center lead_norecord" *ngIf="! audioList?.length">
+                No Recordings Found.....
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+</div>
+<!-- Pop up modal for call recordings  -->
